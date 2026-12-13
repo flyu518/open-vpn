@@ -73,6 +73,9 @@ if(EXISTS "${OPENVPN3_SOURCE_DIR}/client/ovpncli.cpp")
             ${OPENVPN3_SOURCE_DIR}
             ${FMT_INCLUDE_DIR}
         )
+        target_compile_definitions(openvpn_engine_driver_policy_tests PRIVATE
+            OPENVPN_ENGINE_TEST_FIXTURE
+        )
         target_link_libraries(openvpn_engine_driver_policy_tests PRIVATE
             Threads::Threads
             ${FMT_LIBRARY}
