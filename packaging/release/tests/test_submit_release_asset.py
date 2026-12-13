@@ -56,8 +56,8 @@ class FakeGitHub:
 
         if command[:3] == ["gh", "release", "upload"]:
             tag = command[3]
-            asset_spec = command[4]
-            local_path, asset_name = asset_spec.rsplit("#", 1)
+            local_path = Path(command[4])
+            asset_name = local_path.name
             content = Path(local_path).read_bytes()
             digest = hashlib.sha256(content).hexdigest()
             self.releases[tag]["assets"].append(

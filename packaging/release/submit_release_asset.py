@@ -7,8 +7,10 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -191,23 +193,26 @@ def submit_release_asset(
             "status": "already-present",
         }
 
-    upload = [
-        "gh", "release", "upload", tag,
-        f"{package_path.resolve()}#{asset_name}",
-        "--repo", repo,
-    ]
-    try:
-        _run(runner, upload)
-    except subprocess.CalledProcessError as upload_error:
-        # Treat a concurrent identical upload as success, but never clobber it.
-        refreshed = _view_release(runner, tag, repo)
-        concurrent = next(
-            (asset for asset in (refreshed or {}).get("assets", [])
-             if asset.get("name") == asset_name),
-            None,
-        )
-        if (concurrent or {}).get("digest", "").lower() != expected_digest:
-            raise ReleaseSubmissionError(f"could not upload {asset_name}") from upload_error
+    with tempfile.TemporaryDirectory(prefix="openvpn-release-") as upload_dir:
+        upload_path = Path(upload_dir) / asset_name
+        shutil.copyfile(package_path, upload_path)
+        upload = [
+            "gh", "release", "upload", tag,
+            str(upload_path),
+            "--repo", repo,
+        ]
+        try:
+            _run(runner, upload)
+        except subprocess.CalledProcessError as upload_error:
+            # Treat a concurrent identical upload as success, but never clobber it.
+            refreshed = _view_release(runner, tag, repo)
+            concurrent = next(
+                (asset for asset in (refreshed or {}).get("assets", [])
+                 if asset.get("name") == asset_name),
+                None,
+            )
+            if (concurrent or {}).get("digest", "").lower() != expected_digest:
+                raise ReleaseSubmissionError(f"could not upload {asset_name}") from upload_error
 
     return {
         "asset_name": asset_name,
