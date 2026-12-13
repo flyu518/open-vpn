@@ -127,7 +127,7 @@ gh release view "v<版本>" --json isDraft,tagName,assets
 | --- | --- | --- |
 | `schemaVersion` | `1` | 配置格式版本，不是产品版本 |
 | `version` | `1.0.1` | Qt 项目、Android、关于、Mac Bundle、各平台安装包和发布工作流 |
-| `buildNumber` | `8` | Android versionCode、Windows 文件版本、macOS CFBundleVersion 和关于页构建号 |
+| `buildNumber` | `9` | Android versionCode、Windows 文件版本、macOS CFBundleVersion 和关于页构建号 |
 | `connectionTimeoutSeconds` | `30` | 各平台 OpenVPN3 建立连接的超时秒数，允许 1 到 3600 的整数 |
 | `retryOnAuthFailed` | `false` | 各平台认证失败后不无限自动重试，返回凭据处理流程 |
 
