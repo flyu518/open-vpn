@@ -32,9 +32,16 @@ Windows 版本使用 Qt 桌面界面、OpenVPN3 Windows Service 和 Wintun/TAP �
 
 1.0.0 Windows 安装包和验收范围见 [Windows 验收记录](docs/releases/1.0.0-windows.md)；历史结果见 [Windows 验收说明](docs/windows-acceptance.md)。
 
-### Android/iOS
+### Android
 
-移动端暂未提供客户端。后续将分别使用 Android `VpnService` 和 iOS `NEPacketTunnelProvider`，并保持单条活动系统 VPN 的能力边界。
+Android 侧载版位于 `android/`，使用原生 `VpnService` + JNI 复用 OpenVPN3 核心，
+当前支持导入单个 `.ovpn`/`.conf`、用户名密码登录、连接/断开和单条活动系统 VPN。
+构建和侧载方式见 [Android 构建说明](android/README.md)。
+
+### iOS
+
+iOS 暂未实现。后续在 macOS/Xcode 环境中使用 `NEPacketTunnelProvider` 接入，并保持
+单条活动系统 VPN 的能力边界。
 
 ## 路由处理
 
@@ -101,7 +108,8 @@ ctest --test-dir /tmp/openvpn-core-build --output-on-failure
 
 - macOS 当前最低支持 macOS 26；正式签名和公证尚未配置；
 - Windows 已有本机安装版双连接验收记录；更新下载安装、卸载、更多系统环境和业务目标可达性仍需单独验收，不能由现有记录推定通过；
-- Android/iOS 尚未实现；
+- Android 已有侧载 MVP，尚未覆盖多配置管理、自动重连、证书导入和全量真机矩阵；
+- iOS 尚未实现；
 - 域名后缀分流依赖 VPN 提供 DNS 服务器；任意模糊匹配和正则规则尚未支持；
 - 路由策略修改需要断开并重新连接后生效。
 

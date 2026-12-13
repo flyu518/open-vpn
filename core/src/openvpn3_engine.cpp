@@ -69,11 +69,144 @@ std::string encode_route_rules(const std::vector<RouteRule>& rules) {
 
 class ClientImpl final : public openvpn::ClientAPI::OpenVPNClient {
 public:
-    ClientImpl(std::string session_id, EngineEventSink event_sink, openvpn::Stop* stop)
-        : session_id_(std::move(session_id)), event_sink_(std::move(event_sink)), stop_(stop) {}
+    ClientImpl(std::string session_id,
+               EngineEventSink event_sink,
+               openvpn::Stop* stop,
+               std::shared_ptr<TunBridge>* bridge)
+        : session_id_(std::move(session_id)),
+          event_sink_(std::move(event_sink)),
+          stop_(stop),
+          bridge_(bridge) {}
 
     bool pause_on_connection_timeout() override {
         return false;
+    }
+
+    bool tun_builder_new() override {
+        TunBridge* tun = bridge();
+        if (tun == nullptr) return false;
+        tun->reset();
+        return true;
+    }
+
+    bool tun_builder_set_layer(int layer) override {
+        return bridge() != nullptr && (layer == 0 || layer == 3);
+    }
+
+    bool tun_builder_set_remote_address(const std::string&, bool) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_add_address(const std::string& address,
+                                 int prefix_length,
+                                 const std::string& gateway,
+                                 bool ipv6,
+                                 bool net30) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr &&
+               tun->add_address(address, prefix_length, gateway, ipv6, net30);
+    }
+
+    bool tun_builder_set_route_metric_default(int) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_reroute_gw(bool ipv4, bool ipv6, unsigned int flags) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr && tun->reroute_gateway(ipv4, ipv6, flags);
+    }
+
+    bool tun_builder_add_route(const std::string& address,
+                               int prefix_length,
+                               int metric,
+                               bool ipv6) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr &&
+               tun->add_route(address, prefix_length, metric, ipv6);
+    }
+
+    bool tun_builder_exclude_route(const std::string& address,
+                                   int prefix_length,
+                                   int metric,
+                                   bool ipv6) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr &&
+               tun->exclude_route(address, prefix_length, metric, ipv6);
+    }
+
+    bool tun_builder_set_dns_options(const openvpn::DnsOptions& dns) override {
+        TunBridge* tun = bridge();
+        if (tun == nullptr) return false;
+        for (const auto& entry : dns.servers) {
+            for (const auto& server : entry.second.addresses) {
+                // VpnService has no concept of a custom DNS port; pass the
+                // bare address so Android's InetAddress parser accepts it.
+                if (!tun->add_dns_server(server.address)) return false;
+            }
+        }
+        for (const auto& domain : dns.search_domains) {
+            if (!tun->add_search_domain(domain.to_string())) return false;
+        }
+        return true;
+    }
+
+    bool tun_builder_set_mtu(int mtu) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr && tun->set_mtu(mtu);
+    }
+
+    bool tun_builder_set_session_name(const std::string& name) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr && tun->set_session_name(name);
+    }
+
+    bool tun_builder_add_proxy_bypass(const std::string&) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_set_proxy_auto_config_url(const std::string&) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_set_proxy_http(const std::string&, int) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_set_proxy_https(const std::string&, int) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_add_wins_server(const std::string&) override {
+        return bridge() != nullptr;
+    }
+
+    bool tun_builder_set_allow_family(int family, bool allow) override {
+        TunBridge* tun = bridge();
+        return tun != nullptr && tun->set_allow_family(family, allow);
+    }
+
+    bool tun_builder_set_allow_local_dns(bool) override {
+        return bridge() != nullptr;
+    }
+
+    int tun_builder_establish() override {
+        TunBridge* tun = bridge();
+        return tun == nullptr ? -1 : tun->establish();
+    }
+
+    bool tun_builder_persist() override {
+        return false;
+    }
+
+    std::vector<std::string> tun_builder_get_local_networks(bool) override {
+        return {};
+    }
+
+    void tun_builder_establish_lite() override {}
+
+    void tun_builder_teardown(bool disconnect) override {
+        TunBridge* tun = bridge();
+        if (tun != nullptr) tun->teardown(disconnect);
     }
 
     void event(const openvpn::ClientAPI::Event& event) override {
@@ -107,10 +240,11 @@ public:
         request.errorText = "外部 PKI 签名尚未接入";
     }
 
-    bool socket_protect(openvpn_io::detail::socket_type,
+    bool socket_protect(openvpn_io::detail::socket_type socket,
                         std::string,
                         bool) override {
-        return true;
+        TunBridge* tun = bridge();
+        return tun == nullptr ? true : tun->protect_socket(static_cast<int>(socket));
     }
 
     const std::string& sessionId() const {
@@ -129,24 +263,34 @@ protected:
     openvpn::Stop* get_async_stop() override { return stop_; }
 
 private:
+    TunBridge* bridge() const {
+        return bridge_ == nullptr ? nullptr : bridge_->get();
+    }
+
     std::string session_id_;
     EngineEventSink event_sink_;
     openvpn::Stop* stop_;
+    std::shared_ptr<TunBridge>* bridge_;
 };
 
 }  // namespace
 
 class OpenVPN3Session::Impl {
 public:
-    Impl(std::string session_id, EngineEventSink event_sink)
-        : client(std::make_unique<ClientImpl>(std::move(session_id),
-                                               std::move(event_sink), &stop)),
+    Impl(std::string session_id,
+         EngineEventSink event_sink,
+         std::shared_ptr<TunBridge> tun_bridge)
+        : bridge(std::move(tun_bridge)),
+          client(std::make_unique<ClientImpl>(std::move(session_id),
+                                               std::move(event_sink), &stop,
+                                               &bridge)),
           active(true) {}
 
     // Must outlive client: native Stop::Scope objects unregister in the base
     // client's destructor. A persistent stop also covers native startup, when
     // OpenVPNClient::stop() intentionally ignores foreign-thread calls.
     openvpn::Stop stop;
+    std::shared_ptr<TunBridge> bridge;
     std::unique_ptr<ClientImpl> client;
     EngineWorker worker;
     openvpn::ClientAPI::Config config;
@@ -159,7 +303,8 @@ public:
 
 OpenVPN3Session::OpenVPN3Session(std::string session_id,
                                  EngineEventSink event_sink)
-    : impl_(std::make_unique<Impl>(std::move(session_id), std::move(event_sink))) {}
+    : impl_(std::make_unique<Impl>(std::move(session_id), std::move(event_sink),
+                                   std::shared_ptr<TunBridge>{})) {}
 
 OpenVPN3Session::~OpenVPN3Session() {
     try { stop(); } catch (...) {}
@@ -245,6 +390,10 @@ bool OpenVPN3Session::setCredentials(const EngineCredentials& credentials) {
         impl_->client->provide_creds(native_credentials);
     impl_->credentials_set = !status.error;
     return impl_->credentials_set;
+}
+
+void OpenVPN3Session::setTunBridge(std::shared_ptr<TunBridge> bridge) {
+    if (impl_ != nullptr) impl_->bridge = std::move(bridge);
 }
 
 bool OpenVPN3Session::connect() {

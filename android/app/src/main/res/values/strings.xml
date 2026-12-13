@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenVPN</string>
+    <string name="subtitle">Android 侧载版 · 单连接</string>
+    <string name="no_profile">尚未导入配置</string>
+    <string name="no_profile_hint">支持 .ovpn / .conf，单个配置最大 4 MB</string>
+    <string name="import_profile">导入 OpenVPN 配置</string>
+    <string name="connect">连接</string>
+    <string name="not_connected">未连接</string>
+    <string name="no_traffic">0 B ↓ / 0 B ↑</string>
+    <string name="security_note">此版本不保存密码。配置文件和连接状态仅保存在本应用私有目录。</string>
+</resources>

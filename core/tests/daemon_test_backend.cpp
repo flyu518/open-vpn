@@ -55,6 +55,7 @@ ProfileEvaluation OpenVPN3Session::setProfile(std::string_view profile) {
 }
 void OpenVPN3Session::setRouteConflictMode(RouteConflictMode) {}
 void OpenVPN3Session::setRouteRules(const std::vector<RouteRule>&) {}
+void OpenVPN3Session::setTunBridge(std::shared_ptr<TunBridge>) {}
 bool OpenVPN3Session::setCredentials(const EngineCredentials&) { return true; }
 bool OpenVPN3Session::connect() {
     if (impl_->profile == "fixture:timeout" || impl_->profile == "fixture:auth-rejection") {

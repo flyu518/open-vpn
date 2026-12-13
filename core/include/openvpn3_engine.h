@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "vpn_route_policy.h"
+#include "vpn_tun_bridge.h"
 
 namespace vpn {
 
@@ -54,6 +55,7 @@ public:
     void setRouteConflictMode(RouteConflictMode mode);
     void setRouteRules(const std::vector<RouteRule>& rules);
     bool setCredentials(const EngineCredentials& credentials);
+    void setTunBridge(std::shared_ptr<TunBridge> bridge);
     bool connect();
     void stop();
     void pause();
