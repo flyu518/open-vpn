@@ -102,6 +102,8 @@ private slots:
     void externalSessionsDisappearWithoutPersisting();
     void priorityOrderPersistsAndFailedSaveReturnsFalse();
     void update404IsNotSuccess();
+    void updateFallbackPolicyOnlyRetriesRecoverableFailures();
+    void updateFallbackFailurePreservesUnderlyingReason();
     void updateNetworkFailureIsNotUpToDate();
     void updateReleasePageRedirectIsNotAnError();
     void liveUpdateCheckFallsBackToReleasePage();
@@ -517,6 +519,35 @@ void AppControllerTest::update404IsNotSuccess() {
     QVERIFY(controller.updateMessage().contains("请求受限"));
 }
 
+void AppControllerTest::updateFallbackPolicyOnlyRetriesRecoverableFailures() {
+    const QByteArray rateLimit{"{\"message\":\"API rate limit exceeded\"}"};
+    QVERIFY(AppController::shouldFallbackToReleasePage(
+        403, rateLimit, QNetworkReply::ContentAccessDenied));
+    QVERIFY(AppController::shouldFallbackToReleasePage(
+        429, rateLimit, QNetworkReply::ContentAccessDenied));
+    QVERIFY(!AppController::shouldFallbackToReleasePage(
+        404, "{\"message\":\"Not Found\"}", QNetworkReply::ContentNotFoundError));
+    QVERIFY(AppController::shouldFallbackToReleasePage(
+        404, "<html>blocked</html>", QNetworkReply::ContentNotFoundError));
+    QVERIFY(AppController::shouldFallbackToReleasePage(
+        500, "{}", QNetworkReply::InternalServerError));
+    QVERIFY(AppController::shouldFallbackToReleasePage(
+        0, {}, QNetworkReply::HostNotFoundError));
+    QVERIFY(!AppController::shouldFallbackToReleasePage(
+        200, "{}", QNetworkReply::NoError));
+}
+
+void AppControllerTest::updateFallbackFailurePreservesUnderlyingReason() {
+    QTemporaryDir directory;
+    AppController controller(false, directory.filePath("profiles.json"));
+    controller.applyReleasePageResponse(
+        {}, 0, QNetworkReply::HostNotFoundError,
+        QStringLiteral("GitHub 请求受限，请稍后再试"));
+    QCOMPARE(controller.updateState(), QString("error"));
+    QVERIFY(controller.updateMessage().contains("请求受限"));
+    QVERIFY(!controller.updateMessage().contains("无法访问 GitHub"));
+}
+
 void AppControllerTest::updateNetworkFailureIsNotUpToDate() {
     QTemporaryDir directory;
     AppController controller(false, directory.filePath("profiles.json"));
@@ -549,7 +580,8 @@ void AppControllerTest::liveUpdateCheckFallsBackToReleasePage() {
     AppController controller(false, directory.filePath("profiles.json"));
     controller.checkForUpdates();
     QTRY_VERIFY_WITH_TIMEOUT(controller.updateState() != QString("checking"), 40000);
-    QCOMPARE(controller.updateState(), QString("upToDate"));
+    QVERIFY2(controller.updateState() == QString("upToDate"),
+             qPrintable(controller.updateMessage()));
     QVERIFY(controller.updateMessage().contains("v1.0.0"));
 }
 

@@ -834,16 +834,32 @@ void AppController::checkForUpdates() {
         const QByteArray payload = reply->readAll();
         const QNetworkReply::NetworkError networkError = reply->error();
         reply->deleteLater();
-        if ((statusCode != 404 || !githubNotFound(payload)) &&
-            (networkError != QNetworkReply::NoError || statusCode < 200 || statusCode >= 300)) {
-            checkReleasePage();
+        if (shouldFallbackToReleasePage(statusCode, payload, networkError)) {
+            QString fallbackError;
+            if (statusCode == 403 || statusCode == 429) {
+                fallbackError = QStringLiteral("GitHub 请求受限，请稍后再试");
+            } else if (networkError != QNetworkReply::NoError || statusCode == 404) {
+                fallbackError = QStringLiteral("当前网络无法访问 GitHub");
+            } else {
+                fallbackError = QStringLiteral("GitHub 服务暂时不可用（HTTP %1）")
+                                    .arg(statusCode);
+            }
+            checkReleasePage(fallbackError);
             return;
         }
         applyReleaseResponse(payload, statusCode, networkError);
     });
 }
 
-void AppController::checkReleasePage() {
+bool AppController::shouldFallbackToReleasePage(
+    int statusCode, const QByteArray& payload,
+    QNetworkReply::NetworkError networkError) {
+    if (statusCode == 404 && githubNotFound(payload)) return false;
+    return networkError != QNetworkReply::NoError ||
+           statusCode < 200 || statusCode >= 300;
+}
+
+void AppController::checkReleasePage(const QString& fallbackError) {
     if (updateState_ == "downloading") return;
     updateInstallerUrl_ = QUrl();
     updateInstallerName_.clear();
@@ -871,7 +887,7 @@ void AppController::checkReleasePage() {
     connect(reply, &QNetworkReply::readyRead, this, [reply] {
         if (reply->bytesAvailable() > 1024 * 1024) reply->abort();
     });
-    connect(reply, &QNetworkReply::finished, this, [this, reply] {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, fallbackError] {
         if (updateReply_ != reply) {
             reply->deleteLater();
             return;
@@ -886,12 +902,13 @@ void AppController::checkReleasePage() {
             location = QString::fromLatin1(reply->rawHeader("Location"));
         }
         reply->deleteLater();
-        applyReleasePageResponse(location, statusCode, networkError);
+        applyReleasePageResponse(location, statusCode, networkError, fallbackError);
     });
 }
 
 void AppController::applyReleasePageResponse(
-    const QString& location, int statusCode, QNetworkReply::NetworkError networkError) {
+    const QString& location, int statusCode, QNetworkReply::NetworkError networkError,
+    const QString& fallbackError) {
     updateReleaseUrl_ = QUrl();
     updateInstallerUrl_ = QUrl();
     updateInstallerName_.clear();
@@ -899,7 +916,10 @@ void AppController::applyReleasePageResponse(
     updateInstallerSize_ = 0;
     if (networkError != QNetworkReply::NoError || statusCode < 300 || statusCode >= 400) {
         setUpdateState(QStringLiteral("error"));
-        setUpdateMessage(QStringLiteral("无法检查更新：当前网络无法访问 GitHub"));
+        setUpdateMessage(QStringLiteral("无法检查更新：") +
+                         (fallbackError.isEmpty()
+                              ? QStringLiteral("当前网络无法访问 GitHub")
+                              : fallbackError));
         return;
     }
     const QUrl redirect = QUrl(QStringLiteral(

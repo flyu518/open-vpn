@@ -154,9 +154,13 @@ private:
     void setUpdateState(const QString& value);
     void applyReleaseResponse(const QByteArray& payload, int statusCode,
                               QNetworkReply::NetworkError networkError);
-    void checkReleasePage();
+    static bool shouldFallbackToReleasePage(
+        int statusCode, const QByteArray& payload,
+        QNetworkReply::NetworkError networkError);
+    void checkReleasePage(const QString& fallbackError = QString());
     void applyReleasePageResponse(const QString& location, int statusCode,
-                                  QNetworkReply::NetworkError networkError);
+                                  QNetworkReply::NetworkError networkError,
+                                  const QString& fallbackError = QString());
     void applyReleaseVersion(const QString& tag);
     bool saveUpdatePayload(const QByteArray& payload, const QString& path, QString* error) const;
     static QByteArray startupPlist(const QString& executable);
