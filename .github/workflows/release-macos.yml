@@ -25,7 +25,7 @@ jobs:
             runner: macos-15-intel
             brew_prefix: /usr/local
           - arch: arm64
-            runner: macos-14
+            runner: macos-15
             brew_prefix: /opt/homebrew
     runs-on: ${{ matrix.runner }}
     env:
