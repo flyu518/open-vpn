@@ -55,7 +55,7 @@ adb install -r android\app\build\outputs\apk\debug\app-debug.apk
 
 右上角“关于”显示当前版本，并可手动检查 GitHub Releases。检查规则与桌面端一致：
 只接受正式的三段版本号，按数字逐段比较；如果发布资产中有带 SHA-256 摘要的 Android
-APK，则提供下载入口，否则打开发布页。应用启动图标、自适应图标和单色图标均使用与
+APK（`OpenVPN-<版本>-android.apk`），则提供下载入口，否则打开发布页。应用启动图标、自适应图标和单色图标均使用与
 macOS 相同的主图形。
 
 ## 当前限制

@@ -1,6 +1,6 @@
 # OpenVPN
 
-OpenVPN 是一个面向企业网络的桌面 VPN 管理客户端，用于导入、保存和管理多个 OpenVPN 配置，重点解决多条企业 VPN 需要同时保持连接、分别查看状态以及避免路由互相覆盖的问题。
+OpenVPN 是一个面向企业网络的多平台 VPN 管理客户端，用于导入、保存和管理多个 OpenVPN 配置。桌面端重点解决多条企业 VPN 同时连接、分别查看状态以及避免路由互相覆盖的问题；Android 端提供单活动 VPN 的侧载版本。
 
 项目参考官方 OpenVPN Connect 的连接管理体验，并针对多配置同时管理进行了独立实现；本项目不是 OpenVPN 官方客户端，也不隶属于 OpenVPN Inc.。
 
@@ -14,6 +14,7 @@ OpenVPN 是一个面向企业网络的桌面 VPN 管理客户端，用于导入�
 - macOS 状态栏和 Windows 通知区域菜单支持快速打开窗口、连接或断开配置、查看状态、设置、关于和退出；
 - 支持登录后自动启动，关闭主窗口不会自动断开后台 VPN；
 - 关于页面支持检查 GitHub Releases 更新，下载前校验发布资产。
+- Android 支持多配置管理、详情与流量走势、按配置加密保存凭据，并通过 GitHub Releases 检查 APK 更新。
 
 ## 支持平台
 
@@ -57,11 +58,11 @@ iOS 客户端源码位于 [`ios/`](ios/README.md)，使用 SwiftUI、`NEPacketTu
 - 优先当前连接：发现重叠时提示先断开冲突连接，再重新连接当前连接；
 - 排除当前连接：当前连接不安装匹配的服务器路由；
 - 策略修改不会热更新已经建立的隧道，需要断开并重新连接；
-- 域名后缀规则会参与两端的系统分流 DNS；任意模糊匹配和正则规则不支持。
+- 域名后缀规则会参与桌面端的系统分流 DNS；任意模糊匹配和正则规则不支持。
 
 ## 使用方式
 
-macOS 安装对应架构的 `.pkg` 后打开 `/Applications/OpenVPN.app`；Windows 运行标准 `.exe` 安装向导后，从开始菜单或快捷方式打开 OpenVPN。Windows 安装服务时需要 UAC 授权，日常桌面应用以普通用户身份运行，不需要“以管理员身份运行”。两端操作相同：
+macOS 安装对应架构的 `.pkg` 后打开 `/Applications/OpenVPN.app`；Windows 运行标准 `.exe` 安装向导后，从开始菜单或快捷方式打开 OpenVPN。Windows 安装服务时需要 UAC 授权，日常桌面应用以普通用户身份运行，不需要“以管理员身份运行”。桌面端操作相同：
 
 1. 点击“导入配置”，选择 `.ovpn` 或 `.conf` 文件；
 2. 在连接列表中确认名称和服务器信息；
@@ -69,12 +70,16 @@ macOS 安装对应架构的 `.pkg` 后打开 `/Applications/OpenVPN.app`；Windo
 4. 首次连接输入用户名和密码，并按需选择保存密码；
 5. 后续连接会优先使用系统安全存储中的凭据，只有认证失败或凭据不可用时才会再次询问。
 
+Android 安装 `OpenVPN-<版本>-android.apk` 并完成系统 VPN 授权后，导入 `.ovpn` 或 `.conf`
+配置即可使用；同一时间只保持一条活动系统 VPN。详细说明见 [Android 构建说明](android/README.md)。
+
 ## 技术架构
 
 - `desktop/qt/`：Qt 6/QML 桌面界面、状态栏菜单、配置管理和更新检查；
 - `core/`：C++ 会话模型、OpenVPN3 引擎、daemon、路由策略和安全处理；
 - `platform/macos/`：macOS utun、路由、DNS、Keychain 和高权限 helper；
 - `platform/windows/`：Windows Service、Wintun/TAP 和本地安全存储适配；
+- `android/`：Android 侧载界面、`VpnService`、Android Keystore 凭据存储和 JNI 核心适配；
 - `packaging/`：macOS、Windows 构建和安装脚本；
 - `docs/`：协议、平台说明和验收记录。
 
@@ -94,6 +99,8 @@ ctest --test-dir /tmp/openvpn-core-build --output-on-failure
 
 更完整的打包说明见[macOS 打包文档](packaging/macos/README.md)，Windows 说明见[Windows 打包文档](packaging/windows/README.md)。
 
+Android 构建和侧载步骤见[Android 构建说明](android/README.md)。
+
 ## 版本与发布
 
 共享版本配置及完整发布操作见[发布约定](RELEASING.md)。
@@ -108,6 +115,9 @@ ctest --test-dir /tmp/openvpn-core-build --output-on-failure
 ```
 
 上面两行分别为 macOS 和 Windows 路径。密码使用 macOS 钥匙串或 Windows Credential Manager 保存。历史流量只记录时间和上下行字节，不记录访问内容、密码或私钥文本。日志和错误信息会经过脱敏处理。
+
+Android 配置保存在应用私有目录，勾选保存的凭据使用 Android Keystore 按配置加密；
+卸载应用会删除配置和凭据。
 
 ## 已知限制
 

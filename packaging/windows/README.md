@@ -78,7 +78,7 @@ C:/Qt/6.8.3/msvc2022_64/bin/windeployqt.exe --qmldir desktop/qt/qml build/qt-win
 每个发布包都需在 Windows 主机上安装，并检查 Windows Service、Wintun、签名和真实双配置连接；
 安装服务时使用管理员授权，桌面应用以普通用户身份验收。已有 0.0.14 实测记录不替代新包的回归，
 离线 UI 测试也不代表真实连接成功。
-完成验收后按[根目录发布约定](../../RELEASING.md)提交 EXE。Windows 使用 `windows-x64` 平台标识；共同脚本自动创建或复用 Release 草稿，并校验资产名、远端标签、源码提交和验收哈希，无需等待 macOS 端先操作。
+完成验收后按[根目录发布约定](../../RELEASING.md)提交 EXE。Windows 使用 `windows-x64` 平台标识；共同脚本自动创建或复用 Release 草稿，并校验资产名、远端标签、源码提交和验收哈希，无需等待其他平台先操作。
 关于入口位于状态栏/托盘菜单，那里只检查 GitHub Releases；用户确认后才启动安装程序，不会静默替换当前应用。
 
 Windows agent 按会话隔离多条 TUN；daemon 不以单连接上限拒绝第二条连接。多隧道和安装升级的实测范围见 [Windows 验收记录](../../docs/releases/1.0.0-windows.md)。不能以 macOS 测试或离线路由模型测试替代 Windows 安装包实机验收。

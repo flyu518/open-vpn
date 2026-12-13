@@ -80,6 +80,8 @@ class SubmitReleaseAssetTests(unittest.TestCase):
         self.mac_package.write_bytes(b"accepted macOS installer")
         self.windows_package = self.directory / "windows.exe"
         self.windows_package.write_bytes(b"accepted Windows installer")
+        self.android_package = self.directory / "android.apk"
+        self.android_package.write_bytes(b"accepted Android installer")
         self.github = FakeGitHub()
 
     @staticmethod
@@ -113,6 +115,7 @@ class SubmitReleaseAssetTests(unittest.TestCase):
     def test_second_platform_reuses_draft_without_waiting_for_first(self):
         self.submit("macos-arm64", self.mac_package)
         self.submit("windows-x64", self.windows_package)
+        self.submit("android", self.android_package)
 
         release = self.github.releases[f"v{self.version}"]
         self.assertEqual(
@@ -120,6 +123,7 @@ class SubmitReleaseAssetTests(unittest.TestCase):
             {
                 f"OpenVPN-{self.version}-macos-arm64.pkg",
                 f"OpenVPN-{self.version}-windows-x64.exe",
+                f"OpenVPN-{self.version}-android.apk",
             },
         )
         self.assertEqual(len([call for call in self.github.calls if "create" in call]), 1)

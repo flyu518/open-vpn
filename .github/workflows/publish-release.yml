@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       candidate_sha:
-        description: "两端验收的完整 40 位源码提交 SHA"
+        description: "各发布平台验收的完整 40 位源码提交 SHA"
         required: true
         type: string
       windows_sha256:
@@ -23,8 +23,12 @@ on:
         description: "若草稿包含 Intel PKG，填写其已验收 SHA-256；否则留空"
         required: false
         type: string
+      android_sha256:
+        description: "Android 验收记录中的 APK SHA-256"
+        required: true
+        type: string
       acceptance_confirmed:
-        description: "确认两端实际安装并验收了草稿中的同一批安装包"
+        description: "确认各目标平台实际安装并验收了草稿中的同一批安装包"
         required: true
         default: false
         type: boolean
@@ -47,6 +51,7 @@ jobs:
       WINDOWS_SHA256: ${{ inputs.windows_sha256 }}
       MACOS_ARM64_SHA256: ${{ inputs.macos_arm64_sha256 }}
       MACOS_X86_64_SHA256: ${{ inputs.macos_x86_64_sha256 }}
+      ANDROID_SHA256: ${{ inputs.android_sha256 }}
       ACCEPTANCE_CONFIRMED: ${{ inputs.acceptance_confirmed }}
     steps:
       - name: 检出发布约定
@@ -60,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$ACCEPTANCE_CONFIRMED" != "true" ]]; then
-            echo "两端安装包验收确认未勾选；拒绝发布。" >&2
+            echo "各平台安装包验收确认未勾选；拒绝发布。" >&2
             exit 1
           fi
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -101,7 +106,8 @@ jobs:
           asset_names="$(gh release view "$tag" --json assets --jq '.assets[].name')"
           for required_asset in \
             "OpenVPN-${VERSION}-windows-x64.exe" \
-            "OpenVPN-${VERSION}-macos-arm64.pkg"; do
+            "OpenVPN-${VERSION}-macos-arm64.pkg" \
+            "OpenVPN-${VERSION}-android.apk"; do
             if ! grep -Fxq "$required_asset" <<<"$asset_names"; then
               echo "草稿缺少必需资产：$required_asset" >&2
               exit 1
@@ -122,6 +128,7 @@ jobs:
             --tag-sha "$tag_sha"
             --windows-sha256 "$WINDOWS_SHA256"
             --macos-arm64-sha256 "$MACOS_ARM64_SHA256"
+            --android-sha256 "$ANDROID_SHA256"
           )
           if [[ -n "$MACOS_X86_64_SHA256" ]]; then
             args+=(--macos-x86-64-sha256 "$MACOS_X86_64_SHA256")

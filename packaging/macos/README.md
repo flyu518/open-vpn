@@ -108,7 +108,7 @@ OPENVPN_CMAKE=/绝对路径/cmake packaging/macos/build-release.sh \
 [macOS 验收记录](../../docs/releases/1.0.0-macos.md)。
 
 版本统一读取根目录 `project-config.json`，显式传入的版本或 `OPENVPN_VERSION` 必须与其一致。
-macOS 包按[根目录发布约定](../../RELEASING.md)提交；使用 `macos-arm64` 或 `macos-x86_64` 平台标识，并提供对应安装包的验收 SHA-256。共同脚本自动创建或复用 Release 草稿，无需等待 Windows 端先操作。CI 构建包必须先安装并验收确切文件，不能套用本地包的验收结果。
+macOS 包按[根目录发布约定](../../RELEASING.md)提交；使用 `macos-arm64` 或 `macos-x86_64` 平台标识，并提供对应安装包的验收 SHA-256。共同脚本自动创建或复用 Release 草稿，无需等待其他平台先操作。CI 构建包必须先安装并验收确切文件，不能套用本地包的验收结果。
 
 当前随包动态库最低要求 macOS 26，发布流程分别构建 x86_64 和 arm64；开发版本采用临时签名，未完成 Developer ID 签名公证。
 

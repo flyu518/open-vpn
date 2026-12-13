@@ -7,13 +7,14 @@
 | 能力 | 活动会话数 | 当前目标平台 |
 | --- | ---: | --- |
 | `DESKTOP_MULTI` | 大于 1 | Windows、macOS |
-| `MOBILE_SINGLE` | 1 | 预留给 Android、iOS |
+| `MOBILE_SINGLE` | 1 | Android；iOS 计划接入 |
 
 桌面客户端默认使用分流和兼容冲突模式，重叠路由保留先连接会话的所有权，后连接会话跳过冲突项；严格模式才拒绝冲突。全隧道策略与其他活动会话互斥。底层路由校验 API 默认采用严格模式，不应与桌面默认值混淆。
 
 平台适配层统一提供 `prepare`、`establish`、`applyRoutes`、`applyDns` 和
-`destroy` 阶段。Windows/macOS 当前返回桌面多连接能力；Android/iOS
-适配器目前只返回移动端单连接能力和“适配器预留中”诊断。
+`destroy` 阶段。Windows/macOS 当前返回桌面多连接能力；Android 生产连接通过
+原生 `VpnService` + JNI 复用 OpenVPN3 核心，并由系统 VPN 能力限制为单活动会话；
+iOS 仍处于源码和适配器预留阶段。
 
 `platform/*/adapter_contract.h` 是能力边界与占位调用的测试接口，其中桌面占位函数仍返回未接入；
 `platform/*/adapter/` 提供离线路由状态模型。生产桌面连接走共享 OpenVPN3 会话引擎及各平台

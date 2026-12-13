@@ -36,7 +36,8 @@ Windows `1.0.0` 安装包已实际升级安装，并完成两条真实配置同�
 ## 已知限制
 
 - Windows 1.0.0 的真实双连接及安装包验收范围见 [Windows 桌面版验收说明](windows-acceptance.md)；不能据此推定其他机器或后续安装包通过。
-- Android/iOS 尚未实现。
+- Android 已提供侧载客户端，但其构建、安装和连接验收见 [Android 验收记录](releases/1.0.1-android.md)，不在本文桌面验收范围内。
+- iOS 已有可编译源码，但尚未提供签名安装包和连接验收。
 - macOS 支持构建 x86_64 和 arm64 安装包；1.0.0 Release 提供 arm64 包，Intel Mac 安装未纳入本次验收。
 - macOS 当前为临时签名，尚未完成 Developer ID 签名和公证。
 - 当前最低 macOS 版本为 26。

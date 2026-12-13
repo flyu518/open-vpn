@@ -18,14 +18,17 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
         path.write_bytes(content)
         return path
 
-    def create_required_assets(self, directory: Path) -> tuple[Path, Path]:
+    def create_required_assets(self, directory: Path) -> tuple[Path, Path, Path]:
         windows = self.create_file(
             directory, "OpenVPN-1.0.0-windows-x64.exe", b"windows installer"
         )
         macos = self.create_file(
             directory, "OpenVPN-1.0.0-macos-arm64.pkg", b"mac installer"
         )
-        return windows, macos
+        android = self.create_file(
+            directory, "OpenVPN-1.0.0-android.apk", b"android installer"
+        )
+        return windows, macos, android
 
     @staticmethod
     def accepted_hashes(*packages: Path) -> dict[str, str]:
@@ -38,6 +41,7 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
             self.create_file(assets, "OpenVPN-1.0.0-macos-arm64.pkg", b"mac installer")
+            self.create_file(assets, "OpenVPN-1.0.0-android.apk", b"android installer")
 
             with self.assertRaisesRegex(ReleaseAssetError, "windows-x64"):
                 prepare_release_assets(
@@ -47,15 +51,33 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
 
             self.assertFalse((assets / "SHA256SUMS").exists())
 
+    def test_refuses_to_finalize_when_android_asset_is_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            assets = Path(temporary)
+            windows = self.create_file(
+                assets, "OpenVPN-1.0.0-windows-x64.exe", b"windows installer"
+            )
+            macos = self.create_file(
+                assets, "OpenVPN-1.0.0-macos-arm64.pkg", b"mac installer"
+            )
+
+            with self.assertRaisesRegex(ReleaseAssetError, "android"):
+                prepare_release_assets(
+                    assets, self.version, self.candidate, self.candidate,
+                    self.accepted_hashes(windows, macos),
+                )
+
+            self.assertFalse((assets / "SHA256SUMS").exists())
+
     def test_refuses_to_finalize_when_candidate_does_not_match_tag(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
-            windows, macos = self.create_required_assets(assets)
+            windows, macos, android = self.create_required_assets(assets)
 
             with self.assertRaisesRegex(ReleaseAssetError, "tag commit"):
                 prepare_release_assets(
                     assets, self.version, self.candidate, "0" * 40,
-                    self.accepted_hashes(windows, macos),
+                    self.accepted_hashes(windows, macos, android),
                 )
 
             self.assertFalse((assets / "SHA256SUMS").exists())
@@ -63,17 +85,17 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
     def test_writes_checksums_for_required_and_optional_packages(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
-            windows, macos_arm = self.create_required_assets(assets)
+            windows, macos_arm, android = self.create_required_assets(assets)
             macos_intel = self.create_file(
                 assets, "OpenVPN-1.0.0-macos-x86_64.pkg", b"intel package"
             )
 
             prepare_release_assets(
                 assets, self.version, self.candidate, self.candidate,
-                self.accepted_hashes(windows, macos_arm, macos_intel),
+                self.accepted_hashes(windows, macos_arm, macos_intel, android),
             )
 
-            expected_files = [windows, macos_arm, macos_intel]
+            expected_files = [windows, macos_arm, macos_intel, android]
             expected_lines = [
                 f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}"
                 for path in sorted(expected_files, key=lambda item: item.name)
@@ -90,13 +112,13 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
     def test_rejects_an_empty_required_package(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
-            windows, macos = self.create_required_assets(assets)
+            windows, macos, android = self.create_required_assets(assets)
             windows.write_bytes(b"")
 
             with self.assertRaisesRegex(ReleaseAssetError, "empty"):
                 prepare_release_assets(
                     assets, self.version, self.candidate, self.candidate,
-                    self.accepted_hashes(windows, macos),
+                    self.accepted_hashes(windows, macos, android),
                 )
 
             self.assertFalse((assets / "SHA256SUMS").exists())
@@ -104,7 +126,7 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
     def test_refuses_package_that_differs_from_accepted_hash(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
-            windows, macos = self.create_required_assets(assets)
+            windows, macos, android = self.create_required_assets(assets)
 
             with self.assertRaisesRegex(ReleaseAssetError, "accepted SHA-256"):
                 prepare_release_assets(
@@ -112,7 +134,10 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
                     self.version,
                     self.candidate,
                     self.candidate,
-                    {**self.accepted_hashes(windows, macos), windows.name: "0" * 64},
+                    {
+                        **self.accepted_hashes(windows, macos, android),
+                        windows.name: "0" * 64,
+                    },
                 )
 
             self.assertFalse((assets / "SHA256SUMS").exists())
@@ -120,7 +145,7 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
     def test_optional_intel_package_must_also_be_accepted(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
-            windows, macos_arm = self.create_required_assets(assets)
+            windows, macos_arm, android = self.create_required_assets(assets)
             self.create_file(assets, "OpenVPN-1.0.0-macos-x86_64.pkg", b"intel package")
 
             with self.assertRaisesRegex(ReleaseAssetError, "macos-x86_64"):
@@ -129,13 +154,13 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
                     self.version,
                     self.candidate,
                     self.candidate,
-                    self.accepted_hashes(windows, macos_arm),
+                    self.accepted_hashes(windows, macos_arm, android),
                 )
 
     def test_rejects_unexpected_archive_asset(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             assets = Path(temporary)
-            windows, macos = self.create_required_assets(assets)
+            windows, macos, android = self.create_required_assets(assets)
             self.create_file(assets, "OpenVPN-1.0.0-windows-x64.zip", b"not installer")
 
             with self.assertRaisesRegex(ReleaseAssetError, "unexpected release asset"):
@@ -144,7 +169,7 @@ class PrepareReleaseAssetsTests(unittest.TestCase):
                     self.version,
                     self.candidate,
                     self.candidate,
-                    self.accepted_hashes(windows, macos),
+                    self.accepted_hashes(windows, macos, android),
                 )
 
 

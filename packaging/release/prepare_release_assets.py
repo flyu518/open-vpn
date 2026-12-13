@@ -59,6 +59,7 @@ def prepare_release_assets(
     required_names = {
         f"OpenVPN-{version}-windows-x64.exe",
         f"OpenVPN-{version}-macos-arm64.pkg",
+        f"OpenVPN-{version}-android.apk",
     }
     optional_names = {f"OpenVPN-{version}-macos-x86_64.pkg"}
     allowed_names = required_names | optional_names
@@ -81,7 +82,7 @@ def prepare_release_assets(
     package_files = sorted(
         path
         for path in assets_dir.iterdir()
-        if path.is_file() and path.suffix.lower() in {".exe", ".pkg"}
+        if path.is_file() and path.suffix.lower() in {".exe", ".pkg", ".apk"}
         and path.name.startswith("OpenVPN-")
     )
     unexpected = [path.name for path in package_files if path.name not in allowed_names]
@@ -158,6 +159,7 @@ def main() -> int:
     parser.add_argument("--windows-sha256", required=True)
     parser.add_argument("--macos-arm64-sha256", required=True)
     parser.add_argument("--macos-x86-64-sha256")
+    parser.add_argument("--android-sha256", required=True)
     args = parser.parse_args()
 
     try:
@@ -169,6 +171,7 @@ def main() -> int:
             {
                 f"OpenVPN-{args.version}-windows-x64.exe": args.windows_sha256,
                 f"OpenVPN-{args.version}-macos-arm64.pkg": args.macos_arm64_sha256,
+                f"OpenVPN-{args.version}-android.apk": args.android_sha256,
                 **(
                     {f"OpenVPN-{args.version}-macos-x86_64.pkg": args.macos_x86_64_sha256}
                     if args.macos_x86_64_sha256

@@ -18,6 +18,7 @@ PLATFORMS = {
     "windows-x64": ".exe",
     "macos-arm64": ".pkg",
     "macos-x86_64": ".pkg",
+    "android": ".apk",
 }
 Runner = Callable[..., subprocess.CompletedProcess[str]]
 
