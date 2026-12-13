@@ -1082,6 +1082,19 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private int currentAppBuild() {
+        try {
+            final android.content.pm.PackageInfo info =
+                getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                return (int) info.getLongVersionCode();
+            }
+            return info.versionCode;
+        } catch (Exception error) {
+            return 0;
+        }
+    }
+
     private void showAboutDialog() {
         if (aboutDialog != null && aboutDialog.isShowing()) return;
         final Dialog dialog = new Dialog(this, R.style.Theme_OpenVPN_Dialog);
@@ -1093,7 +1106,7 @@ public final class MainActivity extends Activity {
         aboutUpdateActionView = dialog.findViewById(R.id.aboutUpdateAction);
 
         aboutVersionView.setText(getString(
-            R.string.about_version, currentAppVersion()));
+            R.string.about_version, currentAppVersion(), currentAppBuild()));
         dialog.findViewById(R.id.aboutClose)
             .setOnClickListener(view -> dialog.dismiss());
         aboutCheckUpdateView.setOnClickListener(view -> checkForUpdates());

@@ -103,6 +103,8 @@ private slots:
     void priorityOrderPersistsAndFailedSaveReturnsFalse();
     void update404IsNotSuccess();
     void updateNetworkFailureIsNotUpToDate();
+    void updateReleasePageRedirectIsNotAnError();
+    void liveUpdateCheckFallsBackToReleasePage();
     void rejectsUntrustedUpdateAssets();
     void verifiesInstallerBeforeWriting();
     void startupFileIsAtomicAndEscaped();
@@ -523,6 +525,32 @@ void AppControllerTest::updateNetworkFailureIsNotUpToDate() {
     QCOMPARE(controller.updateState(), QString("error"));
     QVERIFY(controller.updateMessage().contains("无法访问 GitHub"));
     QVERIFY(!controller.updateAvailable());
+}
+
+void AppControllerTest::updateReleasePageRedirectIsNotAnError() {
+    QTemporaryDir directory;
+    QCoreApplication::setApplicationVersion("1.0.1");
+    AppController controller(false, directory.filePath("profiles.json"));
+    controller.applyReleasePageResponse(
+        QStringLiteral("https://github.com/flyu518/open-vpn/releases/tag/v1.0.0"),
+        302, QNetworkReply::NoError);
+    QCOMPARE(controller.updateState(), QString("upToDate"));
+    QVERIFY(controller.updateMessage().contains("v1.0.0"));
+    QVERIFY(controller.updateMessage().contains("尚未发布"));
+    QVERIFY(!controller.updateAvailable());
+}
+
+void AppControllerTest::liveUpdateCheckFallsBackToReleasePage() {
+    if (qEnvironmentVariableIsEmpty("OPENVPN_LIVE_NETWORK_TESTS")) {
+        QSKIP("Set OPENVPN_LIVE_NETWORK_TESTS=1 to run the GitHub integration check");
+    }
+    QTemporaryDir directory;
+    QCoreApplication::setApplicationVersion("1.0.1");
+    AppController controller(false, directory.filePath("profiles.json"));
+    controller.checkForUpdates();
+    QTRY_VERIFY_WITH_TIMEOUT(controller.updateState() != QString("checking"), 40000);
+    QCOMPARE(controller.updateState(), QString("upToDate"));
+    QVERIFY(controller.updateMessage().contains("v1.0.0"));
 }
 
 void AppControllerTest::rejectsUntrustedUpdateAssets() {

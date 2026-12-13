@@ -1187,7 +1187,7 @@ ApplicationWindow {
                 ColumnLayout {
                     spacing: 4
                     Label { text: "OpenVPN"; font.pixelSize: 20; font.weight: Font.DemiBold }
-                    Label { text: "版本 " + controller.appVersion + " · 多连接桌面客户端"; color: window.muted }
+                    Label { text: "版本 " + controller.appVersion + " (build " + controller.appBuildNumber + ") · 多连接桌面客户端"; color: window.muted }
                 }
             }
             Label {

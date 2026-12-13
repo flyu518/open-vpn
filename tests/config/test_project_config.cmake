@@ -29,6 +29,7 @@ endfunction()
 set(default_config "${repo}/project-config.json")
 file(READ "${default_config}" default_json)
 string(JSON default_version GET "${default_json}" version)
+string(JSON default_build GET "${default_json}" buildNumber)
 string(JSON default_timeout GET "${default_json}" connectionTimeoutSeconds)
 string(JSON default_retry GET "${default_json}" retryOnAuthFailed)
 if(default_retry)
@@ -37,34 +38,42 @@ else()
     set(default_retry_text "false")
 endif()
 query("${default_config}" version TRUE "${default_version}")
+query("${default_config}" buildNumber TRUE "${default_build}")
 query("${default_config}" connectionTimeoutSeconds TRUE "${default_timeout}")
 query("${default_config}" retryOnAuthFailed TRUE "${default_retry_text}")
 query("${default_config}" version TRUE "${default_version}" "-DOPENVPN_EXPECTED_VERSION=${default_version}")
 query("${default_config}" version FALSE "" "-DOPENVPN_EXPECTED_VERSION=${default_version}.invalid")
+query("${default_config}" buildNumber TRUE "${default_build}" "-DOPENVPN_EXPECTED_BUILD_NUMBER=${default_build}")
+query("${default_config}" buildNumber FALSE "" "-DOPENVPN_EXPECTED_BUILD_NUMBER=${default_build}.1")
 query("${default_config}" password FALSE "")
 query("${TEST_OUTPUT_DIR}/absent.json" version FALSE "")
 
-set(valid "{\"schemaVersion\":1,\"version\":\"2.3.4\",\"connectionTimeoutSeconds\":45,\"retryOnAuthFailed\":true}")
+set(valid "{\"schemaVersion\":1,\"version\":\"2.3.4\",\"buildNumber\":42,\"connectionTimeoutSeconds\":45,\"retryOnAuthFailed\":true}")
 set(fixture "${TEST_OUTPUT_DIR}/config.json")
 file(WRITE "${fixture}" "${valid}")
 query("${fixture}" version TRUE "2.3.4")
+query("${fixture}" buildNumber TRUE "42")
 query("${fixture}" connectionTimeoutSeconds TRUE "45")
 query("${fixture}" retryOnAuthFailed TRUE "true")
 
 foreach(invalid IN ITEMS
         "{}"
         "not-json"
-        "{\"schemaVersion\":2,\"version\":\"2.3.4\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"01.0.0\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.65536\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0-rc.1\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":1,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":0,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":3601,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":1.5,\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":\"30\",\"retryOnAuthFailed\":false}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":\"false\"}"
-        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":0}")
+        "{\"schemaVersion\":2,\"version\":\"2.3.4\",\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"01.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.65536\",\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0-rc.1\",\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":1,\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":0,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":\"7\",\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":65536,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":0,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":3601,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":1.5,\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":\"30\",\"retryOnAuthFailed\":false}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":\"false\"}"
+        "{\"schemaVersion\":1,\"version\":\"1.0.0\",\"buildNumber\":7,\"connectionTimeoutSeconds\":30,\"retryOnAuthFailed\":0}")
     file(WRITE "${fixture}" "${invalid}")
     query("${fixture}" version FALSE "")
 endforeach()
@@ -79,7 +88,7 @@ if(NOT generated_status EQUAL 0)
     message(FATAL_ERROR "Header generation failed: ${generated_error}")
 endif()
 file(READ "${TEST_OUTPUT_DIR}/generated/openvpn_project_config.h" header)
-foreach(required "version = \"2.3.4\"" "connection_timeout_seconds = 45" "retry_on_auth_failed = true")
+foreach(required "version = \"2.3.4\"" "build_number = 42" "connection_timeout_seconds = 45" "retry_on_auth_failed = true")
     string(FIND "${header}" "${required}" found)
     if(found EQUAL -1)
         message(FATAL_ERROR "Generated header missing ${required}")

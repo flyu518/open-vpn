@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "buildNumber": 8,
   "connectionTimeoutSeconds": 30,
   "retryOnAuthFailed": false
 }

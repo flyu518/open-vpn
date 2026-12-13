@@ -19,6 +19,21 @@ else
     version=$("$cmake_bin" -DOPENVPN_CONFIG_KEY=version \
         -P "$project_root/cmake/ProjectConfig.cmake")
 fi
+build_number="${OPENVPN_BUILD_NUMBER:-}"
+if [ -z "$build_number" ]; then
+    build_number=$("$cmake_bin" -DOPENVPN_CONFIG_KEY=buildNumber \
+        -P "$project_root/cmake/ProjectConfig.cmake")
+fi
+case "$build_number" in
+    *[!0-9]*|"")
+        echo "错误：构建号必须是正整数。" >&2
+        exit 2
+        ;;
+esac
+if [ "$build_number" -lt 1 ]; then
+    echo "错误：构建号必须大于 0。" >&2
+    exit 2
+fi
 
 if [ -z "$app_source" ] || [ ! -d "$app_source" ] ||
 	[ -z "$helper_source" ] || [ ! -f "$helper_source" ] ||
@@ -54,6 +69,12 @@ bundle_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' 
 	"$app_source/Contents/Info.plist" 2>/dev/null || true)
 if [ -z "$bundle_version" ] || [ "$bundle_version" != "$version" ]; then
 	echo "错误：安装包版本 $version 与应用 Bundle 版本 ${bundle_version:-未知} 不一致。" >&2
+	exit 2
+fi
+bundle_build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' \
+	"$app_source/Contents/Info.plist" 2>/dev/null || true)
+if [ -z "$bundle_build" ] || [ "$bundle_build" != "$build_number" ]; then
+	echo "错误：应用构建号 ${bundle_build:-未知} 与项目配置 $build_number 不一致。" >&2
 	exit 2
 fi
 

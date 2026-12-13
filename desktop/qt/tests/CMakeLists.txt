@@ -144,6 +144,14 @@ target_link_libraries(openvpn_qt_tray_tests PRIVATE
     Qt6::Test
     Qt6::Widgets
 )
+foreach(test_target IN ITEMS
+        openvpn_qt_controller_tests
+        openvpn_qt_qml_tests
+        openvpn_qt_tray_tests)
+    target_compile_definitions(${test_target} PRIVATE
+        OPENVPN_APP_BUILD_NUMBER="${OPENVPN_APP_BUILD_NUMBER}"
+    )
+endforeach()
 add_test(NAME openvpn_qt_tray_tests COMMAND openvpn_qt_tray_tests)
 set_tests_properties(openvpn_qt_tray_tests PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen"

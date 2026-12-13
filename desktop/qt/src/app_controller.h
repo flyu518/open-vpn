@@ -31,6 +31,7 @@ class AppController final : public QObject {
     Q_PROPERTY(bool startupBusy READ startupBusy NOTIFY startupBusyChanged)
     Q_PROPERTY(QString startupError READ startupError NOTIFY startupErrorChanged)
     Q_PROPERTY(QString appVersion READ appVersion CONSTANT)
+    Q_PROPERTY(QString appBuildNumber READ appBuildNumber CONSTANT)
     Q_PROPERTY(QString updateState READ updateState NOTIFY updateStateChanged)
     Q_PROPERTY(QString updateMessage READ updateMessage NOTIFY updateMessageChanged)
     Q_PROPERTY(bool updateAvailable READ updateAvailable NOTIFY updateStateChanged)
@@ -57,6 +58,7 @@ public:
     bool startupBusy() const;
     QString startupError() const;
     QString appVersion() const;
+    QString appBuildNumber() const;
     QString updateState() const;
     QString updateMessage() const;
     bool updateAvailable() const;
@@ -152,6 +154,10 @@ private:
     void setUpdateState(const QString& value);
     void applyReleaseResponse(const QByteArray& payload, int statusCode,
                               QNetworkReply::NetworkError networkError);
+    void checkReleasePage();
+    void applyReleasePageResponse(const QString& location, int statusCode,
+                                  QNetworkReply::NetworkError networkError);
+    void applyReleaseVersion(const QString& tag);
     bool saveUpdatePayload(const QByteArray& payload, const QString& path, QString* error) const;
     static QByteArray startupPlist(const QString& executable);
     static QString windowsStartupShortcutPath();

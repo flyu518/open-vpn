@@ -8,6 +8,7 @@
     [string]$RuntimeDllDir = "",
     [string]$VcRedist = "",
     [string]$Version = "",
+    [int]$BuildNumber = 0,
     [string]$Output = "",
     [int]$Parallel = 1,
     [switch]$BuildInstaller,
@@ -26,6 +27,18 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Requested version differs from project-config.json or the shared configuration is invalid'
 }
 $Version = ($sharedVersion | Out-String).Trim()
+$buildQuery = @('-DOPENVPN_CONFIG_KEY=buildNumber')
+if ($BuildNumber -gt 0) {
+    $buildQuery += "-DOPENVPN_EXPECTED_BUILD_NUMBER=$BuildNumber"
+}
+$sharedBuildNumber = & $cmake @buildQuery -P (Join-Path $root 'cmake/ProjectConfig.cmake')
+if ($LASTEXITCODE -ne 0) {
+    throw 'Requested build number differs from project-config.json or the shared configuration is invalid'
+}
+$BuildNumber = [int](($sharedBuildNumber | Out-String).Trim())
+if ($BuildNumber -lt 1) {
+    throw 'Build number must be a positive integer'
+}
 . (Join-Path $PSScriptRoot 'verify-vc-redist.ps1')
 if ($BuildInstaller) {
     $VcRedist = Assert-VisualCppRedistributable $VcRedist
@@ -71,7 +84,8 @@ function Assert-WintunDll([string]$Path) {
 
 Write-Host "正在配置 OpenVPN Qt Windows 桌面版……"
 & $qtCmake -S (Join-Path $root "desktop\qt") -B (Join-Path $root $BuildDir) `
-    "-DCMAKE_BUILD_TYPE=Release" -UOPENVPN_APP_VERSION "-DOPENVPN_APP_VERSION=$Version"
+    "-DCMAKE_BUILD_TYPE=Release" -UOPENVPN_APP_VERSION "-DOPENVPN_APP_VERSION=$Version" `
+    -UOPENVPN_APP_BUILD_NUMBER "-DOPENVPN_APP_BUILD_NUMBER=$BuildNumber"
 if ($LASTEXITCODE -ne 0) { throw "Qt Windows 配置失败" }
 
 Write-Host "正在编译 OpenVPN Qt Windows 桌面版……"
@@ -259,6 +273,7 @@ try {
         $installerScript = Join-Path $PSScriptRoot 'OpenVPN.iss'
         $compilerArguments = @(
             "/DAppVersion=$Version",
+            "/DAppBuild=$BuildNumber",
             "/DVcRedistPath=$($VcRedist.Replace('\', '/'))",
             "/DStageDir=$($stage.Replace('\', '/'))",
             "/DOutputDirectory=$((Resolve-Path -LiteralPath $installerDirectory).Path.Replace('\', '/'))",

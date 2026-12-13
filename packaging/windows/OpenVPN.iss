@@ -1,6 +1,9 @@
 #ifndef AppVersion
   #error AppVersion is required; build through build-qt-package.ps1 using project-config.json
 #endif
+#ifndef AppBuild
+  #error AppBuild is required; build through build-qt-package.ps1 using project-config.json
+#endif
 #ifndef VcRedistPath
   #error VcRedistPath is required; include the validated Microsoft VC++ x64 redistributable
 #endif
@@ -39,9 +42,10 @@ SolidCompression=yes
 CloseApplications=no
 RestartApplications=no
 Uninstallable=yes
-VersionInfoDescription=OpenVPN Windows Installer
+VersionInfoDescription=OpenVPN Windows Installer (build {#AppBuild})
 VersionInfoProductName=OpenVPN
 VersionInfoProductVersion={#AppVersion}
+VersionInfoVersion={#AppVersion}.{#AppBuild}
 
 [Languages]
 Name: "chinesesimp"; MessagesFile: "OpenVPN.zh-CN.isl"
@@ -57,7 +61,7 @@ ButtonInstall=安装(&I)
 ButtonCancel=取消
 ButtonFinish=完成(&F)
 WelcomeLabel1=欢迎使用 OpenVPN 安装向导
-WelcomeLabel2=此向导将安装 OpenVPN {#AppVersion}。%n%n建议先关闭其他应用程序，再继续安装。
+WelcomeLabel2=此向导将安装 OpenVPN {#AppVersion}（构建 {#AppBuild}）。%n%n建议先关闭其他应用程序，再继续安装。
 SelectDirDesc=您想将 OpenVPN 安装到哪里？
 SelectDirLabel3=OpenVPN 将安装到以下文件夹。
 SelectDirBrowseLabel=单击“下一步”继续；如需选择其他文件夹，请单击“浏览”。

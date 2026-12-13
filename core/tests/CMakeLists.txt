@@ -219,9 +219,36 @@ if(APPLE)
         engine_lifecycle_tests.cpp
         ../src/openvpn3_engine.cpp
         ../src/engine_worker.cpp)
+    target_compile_definitions(openvpn_engine_lifecycle_tests PRIVATE
+        ASIO_STANDALONE
+        USE_ASIO
+        HAVE_LZ4
+        USE_OPENSSL
+        ENABLE_EXTERNAL_PKI
+        HAVE_JSONCPP
+        OPENVPN_COMMAND_AGENT
+        OVPNAGENT_NAME=openvpn
+        OPENVPN_CORE_API_VISIBILITY_HIDDEN
+        OPENVPN_ENGINE_TEST_FIXTURE
+    )
     target_include_directories(openvpn_engine_lifecycle_tests PRIVATE
-        engine_fixture ../include "${OPENVPN_GENERATED_CONFIG_DIR}" ${OPENVPN3_SOURCE_DIR} ${FMT_INCLUDE_DIR})
-    target_link_libraries(openvpn_engine_lifecycle_tests PRIVATE Threads::Threads ${FMT_LIBRARY})
+        engine_fixture ../include "${OPENVPN_GENERATED_CONFIG_DIR}"
+        ${VPN_OPENVPN3_PATCHED_INCLUDE}
+        ${OPENVPN3_SOURCE_DIR}
+        ${OPENVPN3_SOURCE_DIR}/client
+        ${XXHASH_INCLUDE_DIR}
+        ${ASIO_INCLUDE_DIR}
+        ${FMT_INCLUDE_DIR}
+        ${JSONCPP_INCLUDE_DIR}
+        ${LZ4_INCLUDE_DIR}
+        ${OPENSSL_INCLUDE_DIR})
+    target_link_libraries(openvpn_engine_lifecycle_tests PRIVATE
+        OpenSSL::SSL
+        OpenSSL::Crypto
+        ${LZ4_LIBRARY}
+        ${FMT_LIBRARY}
+        ${JSONCPP_LIBRARY}
+        Threads::Threads)
     foreach(MODE early-stop success status-error throw)
         add_test(NAME openvpn_engine_${MODE}_test COMMAND openvpn_engine_lifecycle_tests ${MODE})
         set_tests_properties(openvpn_engine_${MODE}_test PROPERTIES TIMEOUT 10)

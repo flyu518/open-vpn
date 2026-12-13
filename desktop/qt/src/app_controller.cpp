@@ -110,6 +110,16 @@ bool githubNotFound(const QByteArray& payload) {
                .compare(QStringLiteral("Not Found"), Qt::CaseInsensitive) == 0;
 }
 
+QString releaseTagFromRedirectedUrl(const QUrl& url) {
+    const auto path = url.path(QUrl::FullyDecoded);
+    const QString prefix = QStringLiteral("/flyu518/open-vpn/releases/tag/");
+    return url.isValid() && url.scheme() == "https" && url.host() == "github.com" &&
+                   url.userInfo().isEmpty() && (url.port() == -1 || url.port() == 443) &&
+                   path.startsWith(prefix) && !path.mid(prefix.size()).contains(QLatin1Char('/'))
+               ? path.mid(prefix.size())
+               : QString();
+}
+
 QJsonObject defaultRuntimeState(QJsonObject value) {
     if (!value.contains(QStringLiteral("state"))) {
         value.insert(QStringLiteral("state"), QStringLiteral("disconnected"));
@@ -714,6 +724,10 @@ QString AppController::appVersion() const {
     return QCoreApplication::applicationVersion();
 }
 
+QString AppController::appBuildNumber() const {
+    return QStringLiteral(OPENVPN_APP_BUILD_NUMBER);
+}
+
 QString AppController::updateState() const {
     return updateState_;
 }
@@ -801,7 +815,7 @@ void AppController::checkForUpdates() {
     request.setRawHeader("Pragma", "no-cache");
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
                          QNetworkRequest::AlwaysNetwork);
-    request.setTransferTimeout(30000);
+    request.setTransferTimeout(15000);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     QNetworkReply* reply = updateNetwork_.get(request);
     reply->setReadBufferSize(1024 * 1024 + 1);
@@ -820,8 +834,134 @@ void AppController::checkForUpdates() {
         const QByteArray payload = reply->readAll();
         const QNetworkReply::NetworkError networkError = reply->error();
         reply->deleteLater();
+        if ((statusCode != 404 || !githubNotFound(payload)) &&
+            (networkError != QNetworkReply::NoError || statusCode < 200 || statusCode >= 300)) {
+            checkReleasePage();
+            return;
+        }
         applyReleaseResponse(payload, statusCode, networkError);
     });
+}
+
+void AppController::checkReleasePage() {
+    if (updateState_ == "downloading") return;
+    updateInstallerUrl_ = QUrl();
+    updateInstallerName_.clear();
+    updateInstallerSha256_.clear();
+    updateInstallerSize_ = 0;
+    setUpdateState(QStringLiteral("checking"));
+    setUpdateMessage(QStringLiteral("正在通过 GitHub 发布页检查更新…"));
+
+    QNetworkRequest request(QUrl(QStringLiteral(
+        "https://github.com/flyu518/open-vpn/releases/latest?ts=%1")
+        .arg(QDateTime::currentMSecsSinceEpoch())));
+    request.setHeader(QNetworkRequest::UserAgentHeader,
+                      QStringLiteral("OpenVPN/") + QCoreApplication::applicationVersion());
+    request.setRawHeader("Accept", "text/html");
+    request.setRawHeader("Cache-Control", "no-cache");
+    request.setRawHeader("Pragma", "no-cache");
+    request.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
+                         QNetworkRequest::AlwaysNetwork);
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                         QNetworkRequest::ManualRedirectPolicy);
+    request.setTransferTimeout(15000);
+    QNetworkReply* reply = updateNetwork_.get(request);
+    reply->setReadBufferSize(1024 * 1024 + 1);
+    updateReply_ = reply;
+    connect(reply, &QNetworkReply::readyRead, this, [reply] {
+        if (reply->bytesAvailable() > 1024 * 1024) reply->abort();
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
+        if (updateReply_ != reply) {
+            reply->deleteLater();
+            return;
+        }
+        updateReply_.clear();
+        const int statusCode = reply->attribute(
+            QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        const auto networkError = reply->error();
+        QString location = reply->attribute(
+            QNetworkRequest::RedirectionTargetAttribute).toUrl().toString();
+        if (location.isEmpty()) {
+            location = QString::fromLatin1(reply->rawHeader("Location"));
+        }
+        reply->deleteLater();
+        applyReleasePageResponse(location, statusCode, networkError);
+    });
+}
+
+void AppController::applyReleasePageResponse(
+    const QString& location, int statusCode, QNetworkReply::NetworkError networkError) {
+    updateReleaseUrl_ = QUrl();
+    updateInstallerUrl_ = QUrl();
+    updateInstallerName_.clear();
+    updateInstallerSha256_.clear();
+    updateInstallerSize_ = 0;
+    if (networkError != QNetworkReply::NoError || statusCode < 300 || statusCode >= 400) {
+        setUpdateState(QStringLiteral("error"));
+        setUpdateMessage(QStringLiteral("无法检查更新：当前网络无法访问 GitHub"));
+        return;
+    }
+    const QUrl redirect = QUrl(QStringLiteral(
+        "https://github.com/flyu518/open-vpn/releases/latest")).resolved(QUrl(location));
+    const QString tag = releaseTagFromRedirectedUrl(redirect);
+    if (tag.isEmpty()) {
+        setUpdateState(QStringLiteral("error"));
+        setUpdateMessage(QStringLiteral("无法检查更新：GitHub 返回了无效数据"));
+        return;
+    }
+    updateReleaseUrl_ = redirect;
+    applyReleaseVersion(tag);
+}
+
+void AppController::applyReleaseVersion(const QString& tag) {
+    const QRegularExpression pattern(QStringLiteral(R"(^v?(\d+)\.(\d+)\.(\d+)$)"));
+    const auto remoteMatch = pattern.match(tag.trimmed());
+    const auto currentMatch = pattern.match(appVersion());
+    if (!remoteMatch.hasMatch() || !currentMatch.hasMatch()) {
+        setUpdateState(QStringLiteral("error"));
+        setUpdateMessage(QStringLiteral("无法检查更新：GitHub 返回了无效数据"));
+        return;
+    }
+    for (int i = 1; i <= 3; ++i) {
+        bool remoteOk = false, currentOk = false;
+        remoteMatch.captured(i).toInt(&remoteOk);
+        currentMatch.captured(i).toInt(&currentOk);
+        if (!remoteOk || !currentOk) {
+            setUpdateState(QStringLiteral("error"));
+            setUpdateMessage(QStringLiteral("发布版本号超出支持范围"));
+            return;
+        }
+    }
+    const auto versionNumber = [](const QRegularExpressionMatch& match, int offset) {
+        return match.captured(offset).toInt();
+    };
+    const QList<int> remoteVersion{
+        versionNumber(remoteMatch, 1), versionNumber(remoteMatch, 2),
+        versionNumber(remoteMatch, 3)};
+    const QList<int> currentVersion{
+        versionNumber(currentMatch, 1), versionNumber(currentMatch, 2),
+        versionNumber(currentMatch, 3)};
+    const bool hasUpdate = std::lexicographical_compare(
+        currentVersion.cbegin(), currentVersion.cend(),
+        remoteVersion.cbegin(), remoteVersion.cend());
+    const bool currentIsNewer = std::lexicographical_compare(
+        remoteVersion.cbegin(), remoteVersion.cend(),
+        currentVersion.cbegin(), currentVersion.cend());
+    if (hasUpdate) {
+        setUpdateState(QStringLiteral("available"));
+        const QString suffix = updateInstallerAvailable()
+                                   ? QStringLiteral("，可下载：") + updateInstallerName_
+                                   : QStringLiteral("，请前往发布页下载");
+        setUpdateMessage(QStringLiteral("发现新版本 ") + tag + suffix);
+    } else if (currentIsNewer) {
+        setUpdateState(QStringLiteral("upToDate"));
+        setUpdateMessage(QStringLiteral("当前版本 ") + appVersion() +
+                         QStringLiteral(" 尚未发布到 GitHub，最新正式版仍为 ") + tag);
+    } else {
+        setUpdateState(QStringLiteral("upToDate"));
+        setUpdateMessage(QStringLiteral("已是最新版本：") + appVersion());
+    }
 }
 
 void AppController::applyReleaseResponse(const QByteArray& payload, int statusCode,
@@ -863,11 +1003,7 @@ void AppController::applyReleaseResponse(const QByteArray& payload, int statusCo
             QJsonDocument::fromJson(payload, &parseError);
         const QJsonObject release = document.object();
         const QString tag = release.value(QStringLiteral("tag_name")).toString();
-        const QRegularExpression pattern(QStringLiteral(R"(^v?(\d+)\.(\d+)\.(\d+)$)"));
-        const auto remoteMatch = pattern.match(tag.trimmed());
-        const auto currentMatch = pattern.match(appVersion());
-        if (payload.size() > 1024 * 1024 || parseError.error != QJsonParseError::NoError || !document.isObject() ||
-            !remoteMatch.hasMatch() || !currentMatch.hasMatch()) {
+        if (payload.size() > 1024 * 1024 || parseError.error != QJsonParseError::NoError || !document.isObject()) {
             setUpdateState(QStringLiteral("error"));
             setUpdateMessage(QStringLiteral("无法检查更新：GitHub 返回了无效数据"));
             return;
@@ -877,25 +1013,6 @@ void AppController::applyReleaseResponse(const QByteArray& payload, int statusCo
             setUpdateMessage(QStringLiteral("GitHub 上暂时没有正式版本"));
             return;
         }
-        for (int i = 1; i <= 3; ++i) {
-            bool remoteOk = false, currentOk = false;
-            remoteMatch.captured(i).toInt(&remoteOk);
-            currentMatch.captured(i).toInt(&currentOk);
-            if (!remoteOk || !currentOk) {
-                setUpdateState(QStringLiteral("error"));
-                setUpdateMessage(QStringLiteral("发布版本号超出支持范围"));
-                return;
-            }
-        }
-        const auto versionNumber = [](const QRegularExpressionMatch& match, int offset) {
-            return match.captured(offset).toInt();
-        };
-        const QList<int> remoteVersion{
-            versionNumber(remoteMatch, 1), versionNumber(remoteMatch, 2),
-            versionNumber(remoteMatch, 3)};
-        const QList<int> currentVersion{
-            versionNumber(currentMatch, 1), versionNumber(currentMatch, 2),
-            versionNumber(currentMatch, 3)};
         updateReleaseUrl_ = QUrl(release.value(QStringLiteral("html_url"))
                                      .toString(QStringLiteral("https://github.com/flyu518/open-vpn/releases")));
         if (!releaseUrl(updateReleaseUrl_)) updateReleaseUrl_ = QUrl("https://github.com/flyu518/open-vpn/releases");
@@ -945,27 +1062,7 @@ void AppController::applyReleaseResponse(const QByteArray& payload, int statusCo
                 updateInstallerSize_ = qint64(size);
             }
         }
-        const bool hasUpdate = std::lexicographical_compare(
-            currentVersion.cbegin(), currentVersion.cend(),
-            remoteVersion.cbegin(), remoteVersion.cend());
-        const bool currentIsNewer = std::lexicographical_compare(
-            remoteVersion.cbegin(), remoteVersion.cend(),
-            currentVersion.cbegin(), currentVersion.cend());
-        if (hasUpdate) {
-            setUpdateState(QStringLiteral("available"));
-            const QString suffix = updateInstallerAvailable()
-                                       ? QStringLiteral("，可下载：") + updateInstallerName_
-                                       : QStringLiteral("，请前往发布页下载");
-            setUpdateMessage(QStringLiteral("发现新版本 ") + tag + suffix);
-        } else if (currentIsNewer) {
-            setUpdateState(QStringLiteral("upToDate"));
-            setUpdateMessage(QStringLiteral("当前版本 ") + appVersion() +
-                             QStringLiteral(" 比 GitHub 最新正式版 ") + tag +
-                             QStringLiteral(" 更新"));
-        } else {
-            setUpdateState(QStringLiteral("upToDate"));
-            setUpdateMessage(QStringLiteral("已是最新版本：") + appVersion());
-        }
+        applyReleaseVersion(tag);
 }
 
 void AppController::downloadUpdate() {

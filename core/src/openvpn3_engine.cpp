@@ -82,6 +82,7 @@ public:
         return false;
     }
 
+#ifndef OPENVPN_ENGINE_TEST_FIXTURE
     bool tun_builder_new() override {
         TunBridge* tun = bridge();
         if (tun == nullptr) return false;
@@ -208,6 +209,7 @@ public:
         TunBridge* tun = bridge();
         if (tun != nullptr) tun->teardown(disconnect);
     }
+#endif
 
     void event(const openvpn::ClientAPI::Event& event) override {
         if (event_sink_) {

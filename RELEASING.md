@@ -95,14 +95,18 @@ Intel Mac 使用 `--platform macos-x86_64`。将路径和 SHA 替换为各自已
 | 配置项 | 当前值 | 使用范围 |
 | --- | --- | --- |
 | `schemaVersion` | `1` | 配置格式版本，不是产品版本 |
-| `version` | `1.0.0` | Qt 项目、关于、Mac Bundle、两端安装包和发布工作流 |
+| `version` | `1.0.1` | Qt 项目、Android、关于、Mac Bundle、两端安装包和发布工作流 |
+| `buildNumber` | `8` | Android versionCode、Windows 文件版本、macOS CFBundleVersion 和关于页构建号 |
 | `connectionTimeoutSeconds` | `30` | 两端 OpenVPN3 建立连接的超时秒数，允许 1 到 3600 的整数 |
 | `retryOnAuthFailed` | `false` | 两端认证失败后不无限自动重试，返回凭据处理流程 |
+
+`version` 是对外产品版本，`buildNumber` 是同一产品版本下的候选构建号。候选未公开发布时只递增 `buildNumber`；已经公开发布后，任何影响安装包内容的修改都必须递增补丁版本，不能再替换同一产品版本的包。Android 的 `versionCode`、Windows 文件版本第四段和 macOS `CFBundleVersion` 都读取该构建号。为兼容 Windows 的 16 位文件版本字段，`buildNumber` 必须在 `1` 到 `65535` 之间。
 
 两端在仓库根目录执行完全相同的命令即可读取或验证配置，需 CMake 3.21 或更新版本：
 
 ```text
 cmake -DOPENVPN_CONFIG_KEY=version -P cmake/ProjectConfig.cmake
+cmake -DOPENVPN_CONFIG_KEY=buildNumber -P cmake/ProjectConfig.cmake
 cmake -DOPENVPN_CONFIG_KEY=connectionTimeoutSeconds -P cmake/ProjectConfig.cmake
 cmake -DOPENVPN_CONFIG_KEY=retryOnAuthFailed -P cmake/ProjectConfig.cmake
 cmake -P tests/config/test_project_config.cmake

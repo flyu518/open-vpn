@@ -1,6 +1,6 @@
 # Android 侧载客户端
 
-当前版本 `1.1.2-android.5` 使用原生 `VpnService` + JNI 复用仓库内的 OpenVPN3 核心。支持导入
+当前产品版本 `1.0.1`、构建号 `8` 使用原生 `VpnService` + JNI 复用仓库内的 OpenVPN3 核心。支持导入
 多个 `.ovpn` / `.conf` 配置，每个配置卡片独立连接、断开或重试；同一时间只
 允许一个活动 VPN 连接。
 

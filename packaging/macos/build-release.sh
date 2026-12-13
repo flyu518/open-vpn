@@ -22,6 +22,8 @@ if [ -n "$release_version" ]; then
     version_args+=("-DOPENVPN_EXPECTED_VERSION=$release_version")
 fi
 release_version=$("$cmake_bin" "${version_args[@]}" -P "$repo_root/cmake/ProjectConfig.cmake")
+release_build_number=$("$cmake_bin" -DOPENVPN_CONFIG_KEY=buildNumber \
+    -P "$repo_root/cmake/ProjectConfig.cmake")
 
 "$cmake_bin" -S "$repo_root/core" -B "$build_root/core" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$release_arch" \
@@ -34,7 +36,8 @@ release_version=$("$cmake_bin" "${version_args[@]}" -P "$repo_root/cmake/Project
 
 "$cmake_bin" -S "$repo_root/desktop/qt" -B "$build_root/qt" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$release_arch" \
-    -DCMAKE_PREFIX_PATH="$qt_root" -UOPENVPN_APP_VERSION -DOPENVPN_APP_VERSION="$release_version"
+    -DCMAKE_PREFIX_PATH="$qt_root" -UOPENVPN_APP_VERSION -DOPENVPN_APP_VERSION="$release_version" \
+    -UOPENVPN_APP_BUILD_NUMBER -DOPENVPN_APP_BUILD_NUMBER="$release_build_number"
 "$cmake_bin" --build "$build_root/qt" --parallel 4
 QT_QPA_PLATFORM=offscreen "$ctest_bin" --test-dir "$build_root/qt" --output-on-failure
 
@@ -55,8 +58,9 @@ done
 "$qt_root/bin/macdeployqt" "$app" -no-plugins -no-strip \
     "-qmldir=$repo_root/desktop/qt/qml" "${deploy_args[@]}"
 
-OPENVPN_VERSION="$release_version" OPENVPN_PACKAGE_ARCH="$release_arch" \
+OPENVPN_VERSION="$release_version" OPENVPN_BUILD_NUMBER="$release_build_number" \
+    OPENVPN_PACKAGE_ARCH="$release_arch" \
     "$script_dir/build-pkg.sh" "$app" \
     "$build_root/core/openvpn_macos_agent" "$build_root/core/openvpn_daemon" \
     "$build_root/OpenVPN-$release_version-macos-$release_arch.pkg"
-echo "已生成并验证：$build_root/OpenVPN-$release_version-macos-$release_arch.pkg"
+echo "已生成并验证：$build_root/OpenVPN-$release_version-macos-$release_arch.pkg（build ${release_build_number}）"

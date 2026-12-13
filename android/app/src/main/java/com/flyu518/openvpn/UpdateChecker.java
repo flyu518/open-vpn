@@ -110,15 +110,14 @@ final class UpdateChecker {
                     if (fallback != null) return fallback;
                     return new Result(
                         State.ERROR,
-                        "无法检查更新：GitHub 请求受限，请稍后再试",
+                        "无法检查更新：当前网络无法访问 GitHub",
                         null, null, null);
                 }
                 final Result fallback = checkReleasePage(currentVersion);
                 if (fallback != null) return fallback;
                 return new Result(
                     State.ERROR,
-                    "无法检查更新：GitHub 服务暂时不可用（HTTP " +
-                        statusCode + "）",
+                    "无法检查更新：当前网络无法访问 GitHub",
                     null, null, null);
             }
 
@@ -169,7 +168,7 @@ final class UpdateChecker {
                 return new Result(
                     State.UP_TO_DATE,
                     "当前版本 " + currentVersion +
-                        " 比 GitHub 最新正式版 " + tag + " 更新",
+                        " 尚未发布到 GitHub，最新正式版仍为 " + tag,
                     releaseUrl, null, null);
             }
             return new Result(
@@ -229,7 +228,7 @@ final class UpdateChecker {
                 return new Result(
                     State.UP_TO_DATE,
                     "当前版本 " + currentVersion +
-                        " 比 GitHub 最新正式版 " + tag + " 更新",
+                        " 尚未发布到 GitHub，最新正式版仍为 " + tag,
                     releaseUrl, null, null);
             }
             return new Result(
