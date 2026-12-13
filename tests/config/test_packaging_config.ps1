@@ -12,7 +12,16 @@ try {
 }
 $errors = $null
 $tokens = $null
+$packageScript = Join-Path $repo 'packaging/windows/build-qt-package.ps1'
+$packageSource = Get-Content -Raw -LiteralPath $packageScript
+if ($packageSource -match '\*d\.dll') {
+    throw 'Windows packaging must not classify every DLL ending in d.dll as a debug binary'
+}
+if ($packageSource -notmatch 'Test-QtDebugDll' -or
+    $packageSource -notmatch 'qschannelbackend\.dll') {
+    throw 'Windows packaging must preserve and validate the Qt Schannel TLS backend'
+}
 [void][System.Management.Automation.Language.Parser]::ParseFile(
-    (Join-Path $repo 'packaging/windows/build-qt-package.ps1'), [ref]$tokens, [ref]$errors)
+    $packageScript, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw ($errors | Out-String) }
 Write-Output 'Windows shared packaging configuration tests passed'

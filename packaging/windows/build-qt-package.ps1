@@ -82,6 +82,17 @@ function Assert-WintunDll([string]$Path) {
     }
 }
 
+function Test-QtDebugDll([string]$Path) {
+    $fileName = [IO.Path]::GetFileName($Path)
+    if (-not $fileName.EndsWith("d.dll", [StringComparison]::OrdinalIgnoreCase)) {
+        return $false
+    }
+    $releaseName = $fileName.Substring(0, $fileName.Length - 5) + ".dll"
+    return Test-Path -LiteralPath (
+        Join-Path ([IO.Path]::GetDirectoryName($Path)) $releaseName
+    ) -PathType Leaf
+}
+
 Write-Host "正在配置 OpenVPN Qt Windows 桌面版……"
 & $qtCmake -S (Join-Path $root "desktop\qt") -B (Join-Path $root $BuildDir) `
     "-DCMAKE_BUILD_TYPE=Release" -UOPENVPN_APP_VERSION "-DOPENVPN_APP_VERSION=$Version" `
@@ -143,6 +154,13 @@ foreach ($dllPattern in @("Qt6Qml*.dll", "Qt6Quick*.dll")) {
     Get-ChildItem (Join-Path $QtDir "bin") -Filter $dllPattern -File |
         Copy-Item -Force -Destination $releaseDir
 }
+$tlsDestination = Join-Path $releaseDir "tls"
+New-Item -ItemType Directory -Force -Path $tlsDestination | Out-Null
+$tlsBackend = Join-Path $QtDir "plugins\tls\qschannelbackend.dll"
+if (-not (Test-Path -LiteralPath $tlsBackend -PathType Leaf)) {
+    throw "找不到 Qt Windows TLS 后端：$tlsBackend"
+}
+Copy-Item -Force -LiteralPath $tlsBackend -Destination $tlsDestination
 
 # Keep the staging directory beside the build tree. Some managed Windows
 # environments apply restrictive ACLs to %TEMP%, which can allow copying but
@@ -170,7 +188,7 @@ try {
             $item.Name -like "*.exp" -or
             $item.Name -like "*.lib" -or
             $item.Name -like "*.lock*" -or
-            $item.Name -like "*d.dll" -or
+            (Test-QtDebugDll $item.FullName) -or
             $item.Name -like "Qt6QuickTest*.dll") {
             continue
         }
@@ -180,7 +198,7 @@ try {
         $_.Name -eq "install-iexpress.cmd" -or
         $_.Name -like "*.previous.exe" -or $_.Name -like "*.pdb" -or
         $_.Name -like "*.ilk" -or $_.Name -like "*.obj" -or
-        $_.Name -like "*.lock*" -or $_.Name -like "*d.dll" -or
+        $_.Name -like "*.lock*" -or (Test-QtDebugDll $_.FullName) -or
         $_.Name -like "Qt6QuickTest*.dll"
     }
     if ($staleFiles) { $staleFiles | Remove-Item -Force }
@@ -196,6 +214,11 @@ try {
     }
     if (-not (Test-Path (Join-Path $stage "openvpn_qt.exe"))) {
         throw "打包暂存目录缺少 Qt Windows 应用"
+    }
+    $stagedTlsBackend = Join-Path $stage "tls\qschannelbackend.dll"
+    if (-not (Test-Path -LiteralPath $stagedTlsBackend -PathType Leaf) -or
+        (Get-Item -LiteralPath $stagedTlsBackend).Length -eq 0) {
+        throw "打包暂存目录缺少 Qt Windows TLS 后端：$stagedTlsBackend"
     }
     Rename-Item (Join-Path $stage "openvpn_qt.exe") "OpenVPN.exe"
 
