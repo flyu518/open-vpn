@@ -86,3 +86,7 @@ Icon?
 ._*
 Thumbs.db
 Desktop.ini
+ios/build/
+ios/build-sim/
+ios/**/xcuserdata/
+.openidea/

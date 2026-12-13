@@ -1,0 +1,903 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0217DD792085E04D44916F54 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D36EC464BE2254CF4AD913 /* AppConstants.swift */; };
+		0BA7491F8D7CA1076E89A86C /* AppIcon-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = B2605D382CB1C01B1CE96767 /* AppIcon-1024.png */; };
+		0CA837D059493F8DBA52286A /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228FBDEF0370FD6A6F9EC02F /* ProfileStore.swift */; };
+		1BA4A8B0ACDE794B2CCDF7E9 /* VPNManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532541E772F76EC9E83CED91 /* VPNManager.swift */; };
+		1CB6D02F333FB4277B50928E /* AppIcon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BA679BAE7ECC48F229123864 /* AppIcon-76@2x.png */; };
+		22F478AB519255A90B529314 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27FCAE8320F6B39E075C965 /* KeychainStore.swift */; };
+		29AB58282D16E5D0FD7E95E9 /* libOpenVPNCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9FC8F8566622830DB06E89F7 /* libOpenVPNCore.a */; };
+		2AC4A9C3DE91E9BD8644BF5A /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE1B5770F82AF5FFBB60F24 /* AppTheme.swift */; };
+		2E4B470038435F675C0B4E22 /* AppIcon-20.png in Resources */ = {isa = PBXBuildFile; fileRef = 9E52BAA0E9FA8155380B12C2 /* AppIcon-20.png */; };
+		2EEA9A3164C07437F4270827 /* AppIcon-20@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5488BA8FEE4020C892CAF277 /* AppIcon-20@3x.png */; };
+		312CF21A14D4D361FA52F34F /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B74B4D7578AD81B4A2D6C2 /* PacketTunnelProvider.swift */; };
+		41840D4B51A35C17BA5748D9 /* xkey_helper.c in Sources */ = {isa = PBXBuildFile; fileRef = 81E83B7FC038C811E2D9C047 /* xkey_helper.c */; };
+		450D856968BDA9E2C7C62446 /* TunnelStatusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EFF5A9B5ABD7C1D0D9FDBE /* TunnelStatusStore.swift */; };
+		492C6C1DA6379D682DE88D6C /* OpenVPNClientBridge.h in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2D87E3CE653CE3198C7BA453 /* OpenVPNClientBridge.h */; };
+		6354A8000E96759B25B9FB74 /* OpenVPNApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C94FCEBB18375ABF62C65B3 /* OpenVPNApp.swift */; };
+		67881552C32DE0A52A1E7582 /* AppIcon-40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 81FD974F38A399CDE535F3F6 /* AppIcon-40@2x.png */; };
+		6CA29D738CFD219B94073C90 /* AppIcon-76.png in Resources */ = {isa = PBXBuildFile; fileRef = 5D11C2CFCE85BF73F73C0A23 /* AppIcon-76.png */; };
+		7148C50C58987BA016FFB1B1 /* ProfileDetailsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1941E38B4BB7370C5AC8F31E /* ProfileDetailsSheet.swift */; };
+		76B24233DCF9326B1BD063D1 /* data_epoch.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C7D2B89AC5EC7477132F645B /* data_epoch.cpp */; };
+		76ECE756DEA2F691FEEBE564 /* TunnelStatusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EFF5A9B5ABD7C1D0D9FDBE /* TunnelStatusStore.swift */; };
+		7B38D4D688A2FFF0ED7A4FA9 /* AppIcon-83.5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BDB0A09007BE9627B0D561C8 /* AppIcon-83.5@2x.png */; };
+		7C5C0981213A10CA1AFC0418 /* AppIcon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 6CF93F0C4A3511820B6A2712 /* AppIcon-60@2x.png */; };
+		7DBD0E20075249CE0980F6A3 /* AppIcon-60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 843AD561C8F9DB0290032CFF /* AppIcon-60@3x.png */; };
+		81677CF1D13855B99EDFCD16 /* AppFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB3F24E296F3C08EA26D596 /* AppFormatting.swift */; };
+		860C3D56A4533825F3631787 /* ovpncli_ios.mm in Sources */ = {isa = PBXBuildFile; fileRef = 37ADCDDFC8F3A988B99D4905 /* ovpncli_ios.mm */; };
+		8C6A68BB29708C58E815FF03 /* AppIcon-29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 6ACC0C0423D76FB90043E8CB /* AppIcon-29@2x.png */; };
+		8E75DE215AB6A2C723C9685F /* RenameSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A9CEF61A2998A47EEB58C5 /* RenameSheet.swift */; };
+		A933A13885BADCA5B44229F2 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7FE99414B33EC79BC8DC365D /* UIKit.framework */; };
+		B37336DD0CD9D0C93750B44C /* ProfileModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F031C900D69E7692E1A653A0 /* ProfileModels.swift */; };
+		B9168F2AE3AE4652CF02B832 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9445CCB53DD9E129CACFC85 /* UpdateChecker.swift */; };
+		BAA8DA8176C888D9E481A7CC /* AppIcon-40.png in Resources */ = {isa = PBXBuildFile; fileRef = 760C7A71DC72BEBFB6D7528F /* AppIcon-40.png */; };
+		BACD68493D1411023257A5E5 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D36EC464BE2254CF4AD913 /* AppConstants.swift */; };
+		C3A6798D09993CCA01F2C819 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F386C1C35387F6C72732519C /* Security.framework */; };
+		C3E6E0926A2E2A83B00A60B3 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F386C1C35387F6C72732519C /* Security.framework */; };
+		C5772500DD03F6265999BE3D /* ProfileModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F031C900D69E7692E1A653A0 /* ProfileModels.swift */; };
+		C87980584D2F349270112047 /* CredentialsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293124C9BA7CB50CCBFBD7A1 /* CredentialsSheet.swift */; };
+		CC3D66C5A46B13807BE91AB2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A1FB548C694B36D2AA6BFD0 /* ContentView.swift */; };
+		D5A52BE155DF180D464FCA18 /* AboutSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5CCDB6A1F5899802F92328 /* AboutSheet.swift */; };
+		D79408CF710E1E8CE710103E /* ProfileRuntimeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6685F91D5AF032DA9367DAE /* ProfileRuntimeStore.swift */; };
+		D7D5804E4A08DBA7F0AB6346 /* AppIcon-20@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 00F00641616C9646152CFABB /* AppIcon-20@2x.png */; };
+		D898095A369F2CCF51186391 /* TrafficChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 243917F1DE30B164841FC494 /* TrafficChart.swift */; };
+		DBEA7EBE82B6B1BD8776532B /* OpenVPNClientBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = E13750251FFDBFEFCB4A7AA9 /* OpenVPNClientBridge.mm */; };
+		DFC38D24276E994F33A81350 /* AppIcon-29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = ED150A9C2C4D2FA384373815 /* AppIcon-29@3x.png */; };
+		E0F0AA2E47E1AC37DB28C540 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228FBDEF0370FD6A6F9EC02F /* ProfileStore.swift */; };
+		E18806C031E36D9233622E4A /* AppIcon-29.png in Resources */ = {isa = PBXBuildFile; fileRef = CBEBF48E8DDBB1042713C1C1 /* AppIcon-29.png */; };
+		E5F51213B6BE7F285997597B /* NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1971C5961925498EEA8F2437 /* NetworkExtension.framework */; };
+		F1BA01D60BA806EA2DEE680B /* ProfileRuntimeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6685F91D5AF032DA9367DAE /* ProfileRuntimeStore.swift */; };
+		F1FC6A3663191661FB9AB27C /* OpenVPNTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 208493F6B1C17FAB66D81017 /* OpenVPNTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F567F66010A42402603EC17B /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27FCAE8320F6B39E075C965 /* KeychainStore.swift */; };
+		F5F9A75D34A365F3F81DF06E /* xkey_provider.c in Sources */ = {isa = PBXBuildFile; fileRef = 41B532B82DD5371222CE92A1 /* xkey_provider.c */; };
+		F7CF9573A273E281A0E5EC7B /* PacketFlowBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A36082F66EBCABFD876BCD2 /* PacketFlowBridge.swift */; };
+		F895B760C09ABF949F2C6CE2 /* NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1971C5961925498EEA8F2437 /* NetworkExtension.framework */; };
+		FD6802E187260F5CC11D95B4 /* AppIcon-40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 6514E2FFE1460D8548099E23 /* AppIcon-40@3x.png */; };
+		FD71BAB7EA9831EB8825E0CE /* ProfileDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4098A0D714E7B75C234484F3 /* ProfileDocument.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8D00658A631DCDE08F9FC132 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B46A75BA4203602351B4D70D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6C37EAB229F831B7A40ACD14;
+			remoteInfo = OpenVPNTunnel;
+		};
+		B97FC8AA0B53899B7C7570D3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B46A75BA4203602351B4D70D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 17015AAF08D1D0F0B14EB472;
+			remoteInfo = OpenVPNCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AE9E55E0311F69F78BB6F545 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1FC6A3663191661FB9AB27C /* OpenVPNTunnel.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2C16E787C54F70B0DC811B7 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+				492C6C1DA6379D682DE88D6C /* OpenVPNClientBridge.h in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00F00641616C9646152CFABB /* AppIcon-20@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-20@2x.png"; sourceTree = "<group>"; };
+		0FB3F24E296F3C08EA26D596 /* AppFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFormatting.swift; sourceTree = "<group>"; };
+		1941E38B4BB7370C5AC8F31E /* ProfileDetailsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDetailsSheet.swift; sourceTree = "<group>"; };
+		1971C5961925498EEA8F2437 /* NetworkExtension.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = NetworkExtension.framework; path = System/Library/Frameworks/NetworkExtension.framework; sourceTree = SDKROOT; };
+		1A36082F66EBCABFD876BCD2 /* PacketFlowBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketFlowBridge.swift; sourceTree = "<group>"; };
+		208493F6B1C17FAB66D81017 /* OpenVPNTunnel.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OpenVPNTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		228FBDEF0370FD6A6F9EC02F /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		243917F1DE30B164841FC494 /* TrafficChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrafficChart.swift; sourceTree = "<group>"; };
+		293124C9BA7CB50CCBFBD7A1 /* CredentialsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsSheet.swift; sourceTree = "<group>"; };
+		2D87E3CE653CE3198C7BA453 /* OpenVPNClientBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OpenVPNClientBridge.h; sourceTree = "<group>"; };
+		37ADCDDFC8F3A988B99D4905 /* ovpncli_ios.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ovpncli_ios.mm; sourceTree = "<group>"; };
+		3FE1B5770F82AF5FFBB60F24 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		4098A0D714E7B75C234484F3 /* ProfileDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDocument.swift; sourceTree = "<group>"; };
+		41B532B82DD5371222CE92A1 /* xkey_provider.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = xkey_provider.c; sourceTree = "<group>"; };
+		532541E772F76EC9E83CED91 /* VPNManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPNManager.swift; sourceTree = "<group>"; };
+		5488BA8FEE4020C892CAF277 /* AppIcon-20@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-20@3x.png"; sourceTree = "<group>"; };
+		5D11C2CFCE85BF73F73C0A23 /* AppIcon-76.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-76.png"; sourceTree = "<group>"; };
+		6514E2FFE1460D8548099E23 /* AppIcon-40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-40@3x.png"; sourceTree = "<group>"; };
+		6A1FB548C694B36D2AA6BFD0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6ACC0C0423D76FB90043E8CB /* AppIcon-29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-29@2x.png"; sourceTree = "<group>"; };
+		6C94FCEBB18375ABF62C65B3 /* OpenVPNApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenVPNApp.swift; sourceTree = "<group>"; };
+		6CF93F0C4A3511820B6A2712 /* AppIcon-60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-60@2x.png"; sourceTree = "<group>"; };
+		760C7A71DC72BEBFB6D7528F /* AppIcon-40.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-40.png"; sourceTree = "<group>"; };
+		7FE99414B33EC79BC8DC365D /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		81E83B7FC038C811E2D9C047 /* xkey_helper.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = xkey_helper.c; sourceTree = "<group>"; };
+		81FD974F38A399CDE535F3F6 /* AppIcon-40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-40@2x.png"; sourceTree = "<group>"; };
+		83EFF5A9B5ABD7C1D0D9FDBE /* TunnelStatusStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelStatusStore.swift; sourceTree = "<group>"; };
+		843AD561C8F9DB0290032CFF /* AppIcon-60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-60@3x.png"; sourceTree = "<group>"; };
+		90B74B4D7578AD81B4A2D6C2 /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
+		9E52BAA0E9FA8155380B12C2 /* AppIcon-20.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-20.png"; sourceTree = "<group>"; };
+		9FC8F8566622830DB06E89F7 /* libOpenVPNCore.a */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = archive.ar; path = libOpenVPNCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8943D549F4AA22A3F759ADF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B2605D382CB1C01B1CE96767 /* AppIcon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-1024.png"; sourceTree = "<group>"; };
+		B5A9CEF61A2998A47EEB58C5 /* RenameSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameSheet.swift; sourceTree = "<group>"; };
+		B775239A659AA0ADF3765A9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B9445CCB53DD9E129CACFC85 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		BA679BAE7ECC48F229123864 /* AppIcon-76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-76@2x.png"; sourceTree = "<group>"; };
+		BDB0A09007BE9627B0D561C8 /* AppIcon-83.5@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-83.5@2x.png"; sourceTree = "<group>"; };
+		C27FCAE8320F6B39E075C965 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		C7D2B89AC5EC7477132F645B /* data_epoch.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = data_epoch.cpp; sourceTree = "<group>"; };
+		CA50E1E23DA53E7FBCE47B4B /* OpenVPNiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenVPNiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CBEBF48E8DDBB1042713C1C1 /* AppIcon-29.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-29.png"; sourceTree = "<group>"; };
+		E13750251FFDBFEFCB4A7AA9 /* OpenVPNClientBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = OpenVPNClientBridge.mm; sourceTree = "<group>"; };
+		E8D36EC464BE2254CF4AD913 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		ED150A9C2C4D2FA384373815 /* AppIcon-29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-29@3x.png"; sourceTree = "<group>"; };
+		ED8434F13A32B5CFD0D041D3 /* OpenVPNTunnel-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "OpenVPNTunnel-Bridging-Header.h"; sourceTree = "<group>"; };
+		F031C900D69E7692E1A653A0 /* ProfileModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileModels.swift; sourceTree = "<group>"; };
+		F386C1C35387F6C72732519C /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		F6685F91D5AF032DA9367DAE /* ProfileRuntimeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRuntimeStore.swift; sourceTree = "<group>"; };
+		FE5CCDB6A1F5899802F92328 /* AboutSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3B25F668FCBF7DC206218FEB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29AB58282D16E5D0FD7E95E9 /* libOpenVPNCore.a in Frameworks */,
+				F895B760C09ABF949F2C6CE2 /* NetworkExtension.framework in Frameworks */,
+				C3A6798D09993CCA01F2C819 /* Security.framework in Frameworks */,
+				A933A13885BADCA5B44229F2 /* UIKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5F001E62CC286CDA5F2FCA2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5F51213B6BE7F285997597B /* NetworkExtension.framework in Frameworks */,
+				C3E6E0926A2E2A83B00A60B3 /* Security.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		22778FF1D66D77B714DFCDC1 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E8D36EC464BE2254CF4AD913 /* AppConstants.swift */,
+				C27FCAE8320F6B39E075C965 /* KeychainStore.swift */,
+				F031C900D69E7692E1A653A0 /* ProfileModels.swift */,
+				F6685F91D5AF032DA9367DAE /* ProfileRuntimeStore.swift */,
+				228FBDEF0370FD6A6F9EC02F /* ProfileStore.swift */,
+				83EFF5A9B5ABD7C1D0D9FDBE /* TunnelStatusStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		278569EE0AFF4526C3008723 /* Tunnel */ = {
+			isa = PBXGroup;
+			children = (
+				B775239A659AA0ADF3765A9D /* Info.plist */,
+				ED8434F13A32B5CFD0D041D3 /* OpenVPNTunnel-Bridging-Header.h */,
+				1A36082F66EBCABFD876BCD2 /* PacketFlowBridge.swift */,
+				90B74B4D7578AD81B4A2D6C2 /* PacketTunnelProvider.swift */,
+			);
+			path = Tunnel;
+			sourceTree = "<group>";
+		};
+		3F15CA2875621DECFBC64D98 /* openvpn */ = {
+			isa = PBXGroup;
+			children = (
+				8F0A8D44D58BEA5EB177C585 /* crypto */,
+				AFC4BE381820B89C8F2BB29E /* openssl */,
+			);
+			path = openvpn;
+			sourceTree = "<group>";
+		};
+		79A2C78B8435C4157C798542 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9FC8F8566622830DB06E89F7 /* libOpenVPNCore.a */,
+				CA50E1E23DA53E7FBCE47B4B /* OpenVPNiOS.app */,
+				208493F6B1C17FAB66D81017 /* OpenVPNTunnel.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8F0A8D44D58BEA5EB177C585 /* crypto */ = {
+			isa = PBXGroup;
+			children = (
+				C7D2B89AC5EC7477132F645B /* data_epoch.cpp */,
+			);
+			path = crypto;
+			sourceTree = "<group>";
+		};
+		AFC4BE381820B89C8F2BB29E /* openssl */ = {
+			isa = PBXGroup;
+			children = (
+				C945184473853F5770D19915 /* xkey */,
+			);
+			path = openssl;
+			sourceTree = "<group>";
+		};
+		C135498C5B8B97C7D9CCADAB /* open-vpn */ = {
+			isa = PBXGroup;
+			children = (
+				FA5CF609ACF84FC2F7D343A5 /* third_party */,
+			);
+			name = "open-vpn";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		C945184473853F5770D19915 /* xkey */ = {
+			isa = PBXGroup;
+			children = (
+				81E83B7FC038C811E2D9C047 /* xkey_helper.c */,
+				41B532B82DD5371222CE92A1 /* xkey_provider.c */,
+			);
+			path = xkey;
+			sourceTree = "<group>";
+		};
+		D01C760DDD830607159CD658 /* AppIcons */ = {
+			isa = PBXGroup;
+			children = (
+				9E52BAA0E9FA8155380B12C2 /* AppIcon-20.png */,
+				00F00641616C9646152CFABB /* AppIcon-20@2x.png */,
+				5488BA8FEE4020C892CAF277 /* AppIcon-20@3x.png */,
+				CBEBF48E8DDBB1042713C1C1 /* AppIcon-29.png */,
+				6ACC0C0423D76FB90043E8CB /* AppIcon-29@2x.png */,
+				ED150A9C2C4D2FA384373815 /* AppIcon-29@3x.png */,
+				760C7A71DC72BEBFB6D7528F /* AppIcon-40.png */,
+				81FD974F38A399CDE535F3F6 /* AppIcon-40@2x.png */,
+				6514E2FFE1460D8548099E23 /* AppIcon-40@3x.png */,
+				6CF93F0C4A3511820B6A2712 /* AppIcon-60@2x.png */,
+				843AD561C8F9DB0290032CFF /* AppIcon-60@3x.png */,
+				5D11C2CFCE85BF73F73C0A23 /* AppIcon-76.png */,
+				BA679BAE7ECC48F229123864 /* AppIcon-76@2x.png */,
+				BDB0A09007BE9627B0D561C8 /* AppIcon-83.5@2x.png */,
+				B2605D382CB1C01B1CE96767 /* AppIcon-1024.png */,
+			);
+			path = AppIcons;
+			sourceTree = "<group>";
+		};
+		DA5D37B09FAE6C68AD7B33DD /* openvpn3 */ = {
+			isa = PBXGroup;
+			children = (
+				3F15CA2875621DECFBC64D98 /* openvpn */,
+			);
+			path = openvpn3;
+			sourceTree = "<group>";
+		};
+		E6F5C74787E919CAE4F8DE3C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				2D87E3CE653CE3198C7BA453 /* OpenVPNClientBridge.h */,
+				E13750251FFDBFEFCB4A7AA9 /* OpenVPNClientBridge.mm */,
+				37ADCDDFC8F3A988B99D4905 /* ovpncli_ios.mm */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		ECE8B185CA507D108D02122A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D01C760DDD830607159CD658 /* AppIcons */,
+				FE5CCDB6A1F5899802F92328 /* AboutSheet.swift */,
+				0FB3F24E296F3C08EA26D596 /* AppFormatting.swift */,
+				3FE1B5770F82AF5FFBB60F24 /* AppTheme.swift */,
+				6A1FB548C694B36D2AA6BFD0 /* ContentView.swift */,
+				293124C9BA7CB50CCBFBD7A1 /* CredentialsSheet.swift */,
+				A8943D549F4AA22A3F759ADF /* Info.plist */,
+				6C94FCEBB18375ABF62C65B3 /* OpenVPNApp.swift */,
+				1941E38B4BB7370C5AC8F31E /* ProfileDetailsSheet.swift */,
+				4098A0D714E7B75C234484F3 /* ProfileDocument.swift */,
+				B5A9CEF61A2998A47EEB58C5 /* RenameSheet.swift */,
+				243917F1DE30B164841FC494 /* TrafficChart.swift */,
+				B9445CCB53DD9E129CACFC85 /* UpdateChecker.swift */,
+				532541E772F76EC9E83CED91 /* VPNManager.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F21C6DD05411E171989536CF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1971C5961925498EEA8F2437 /* NetworkExtension.framework */,
+				F386C1C35387F6C72732519C /* Security.framework */,
+				7FE99414B33EC79BC8DC365D /* UIKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F8420BBD3B00AD9CA4317708 = {
+			isa = PBXGroup;
+			children = (
+				ECE8B185CA507D108D02122A /* App */,
+				E6F5C74787E919CAE4F8DE3C /* Core */,
+				C135498C5B8B97C7D9CCADAB /* open-vpn */,
+				22778FF1D66D77B714DFCDC1 /* Shared */,
+				278569EE0AFF4526C3008723 /* Tunnel */,
+				F21C6DD05411E171989536CF /* Frameworks */,
+				79A2C78B8435C4157C798542 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FA5CF609ACF84FC2F7D343A5 /* third_party */ = {
+			isa = PBXGroup;
+			children = (
+				DA5D37B09FAE6C68AD7B33DD /* openvpn3 */,
+			);
+			path = third_party;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		17015AAF08D1D0F0B14EB472 /* OpenVPNCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 58063F95037595DCC69757C8 /* Build configuration list for PBXNativeTarget "OpenVPNCore" */;
+			buildPhases = (
+				C2C16E787C54F70B0DC811B7 /* CopyFiles */,
+				59048ADFD37BF0EF9CE26BAB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenVPNCore;
+			packageProductDependencies = (
+			);
+			productName = OpenVPNCore;
+			productReference = 9FC8F8566622830DB06E89F7 /* libOpenVPNCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		239094131200234DED451221 /* OpenVPNiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F0F2264424C94DE3D35BD51 /* Build configuration list for PBXNativeTarget "OpenVPNiOS" */;
+			buildPhases = (
+				1DB00B9BAD3C95DA61D81C25 /* Sources */,
+				A8D0DC9EBE714312947CAE8B /* Resources */,
+				B5F001E62CC286CDA5F2FCA2 /* Frameworks */,
+				AE9E55E0311F69F78BB6F545 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EB1B48BB2DE1816E66A156B3 /* PBXTargetDependency */,
+			);
+			name = OpenVPNiOS;
+			packageProductDependencies = (
+			);
+			productName = OpenVPNiOS;
+			productReference = CA50E1E23DA53E7FBCE47B4B /* OpenVPNiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6C37EAB229F831B7A40ACD14 /* OpenVPNTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9473962BC76EE6818799A383 /* Build configuration list for PBXNativeTarget "OpenVPNTunnel" */;
+			buildPhases = (
+				418F42610F0122F2A70E0C54 /* Sources */,
+				3B25F668FCBF7DC206218FEB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D3D6A761F45008B86AE3690E /* PBXTargetDependency */,
+			);
+			name = OpenVPNTunnel;
+			packageProductDependencies = (
+			);
+			productName = OpenVPNTunnel;
+			productReference = 208493F6B1C17FAB66D81017 /* OpenVPNTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B46A75BA4203602351B4D70D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					17015AAF08D1D0F0B14EB472 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					239094131200234DED451221 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					6C37EAB229F831B7A40ACD14 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5C60D886FC38C6256F9EBB28 /* Build configuration list for PBXProject "OpenVPNiOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F8420BBD3B00AD9CA4317708;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 79A2C78B8435C4157C798542 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				239094131200234DED451221 /* OpenVPNiOS */,
+				6C37EAB229F831B7A40ACD14 /* OpenVPNTunnel */,
+				17015AAF08D1D0F0B14EB472 /* OpenVPNCore */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A8D0DC9EBE714312947CAE8B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BA7491F8D7CA1076E89A86C /* AppIcon-1024.png in Resources */,
+				2E4B470038435F675C0B4E22 /* AppIcon-20.png in Resources */,
+				D7D5804E4A08DBA7F0AB6346 /* AppIcon-20@2x.png in Resources */,
+				2EEA9A3164C07437F4270827 /* AppIcon-20@3x.png in Resources */,
+				E18806C031E36D9233622E4A /* AppIcon-29.png in Resources */,
+				8C6A68BB29708C58E815FF03 /* AppIcon-29@2x.png in Resources */,
+				DFC38D24276E994F33A81350 /* AppIcon-29@3x.png in Resources */,
+				BAA8DA8176C888D9E481A7CC /* AppIcon-40.png in Resources */,
+				67881552C32DE0A52A1E7582 /* AppIcon-40@2x.png in Resources */,
+				FD6802E187260F5CC11D95B4 /* AppIcon-40@3x.png in Resources */,
+				7C5C0981213A10CA1AFC0418 /* AppIcon-60@2x.png in Resources */,
+				7DBD0E20075249CE0980F6A3 /* AppIcon-60@3x.png in Resources */,
+				6CA29D738CFD219B94073C90 /* AppIcon-76.png in Resources */,
+				1CB6D02F333FB4277B50928E /* AppIcon-76@2x.png in Resources */,
+				7B38D4D688A2FFF0ED7A4FA9 /* AppIcon-83.5@2x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1DB00B9BAD3C95DA61D81C25 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5A52BE155DF180D464FCA18 /* AboutSheet.swift in Sources */,
+				BACD68493D1411023257A5E5 /* AppConstants.swift in Sources */,
+				81677CF1D13855B99EDFCD16 /* AppFormatting.swift in Sources */,
+				2AC4A9C3DE91E9BD8644BF5A /* AppTheme.swift in Sources */,
+				CC3D66C5A46B13807BE91AB2 /* ContentView.swift in Sources */,
+				C87980584D2F349270112047 /* CredentialsSheet.swift in Sources */,
+				22F478AB519255A90B529314 /* KeychainStore.swift in Sources */,
+				6354A8000E96759B25B9FB74 /* OpenVPNApp.swift in Sources */,
+				7148C50C58987BA016FFB1B1 /* ProfileDetailsSheet.swift in Sources */,
+				FD71BAB7EA9831EB8825E0CE /* ProfileDocument.swift in Sources */,
+				C5772500DD03F6265999BE3D /* ProfileModels.swift in Sources */,
+				F1BA01D60BA806EA2DEE680B /* ProfileRuntimeStore.swift in Sources */,
+				0CA837D059493F8DBA52286A /* ProfileStore.swift in Sources */,
+				8E75DE215AB6A2C723C9685F /* RenameSheet.swift in Sources */,
+				D898095A369F2CCF51186391 /* TrafficChart.swift in Sources */,
+				76ECE756DEA2F691FEEBE564 /* TunnelStatusStore.swift in Sources */,
+				B9168F2AE3AE4652CF02B832 /* UpdateChecker.swift in Sources */,
+				1BA4A8B0ACDE794B2CCDF7E9 /* VPNManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		418F42610F0122F2A70E0C54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0217DD792085E04D44916F54 /* AppConstants.swift in Sources */,
+				F567F66010A42402603EC17B /* KeychainStore.swift in Sources */,
+				F7CF9573A273E281A0E5EC7B /* PacketFlowBridge.swift in Sources */,
+				312CF21A14D4D361FA52F34F /* PacketTunnelProvider.swift in Sources */,
+				B37336DD0CD9D0C93750B44C /* ProfileModels.swift in Sources */,
+				D79408CF710E1E8CE710103E /* ProfileRuntimeStore.swift in Sources */,
+				E0F0AA2E47E1AC37DB28C540 /* ProfileStore.swift in Sources */,
+				450D856968BDA9E2C7C62446 /* TunnelStatusStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		59048ADFD37BF0EF9CE26BAB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBEA7EBE82B6B1BD8776532B /* OpenVPNClientBridge.mm in Sources */,
+				76B24233DCF9326B1BD063D1 /* data_epoch.cpp in Sources */,
+				860C3D56A4533825F3631787 /* ovpncli_ios.mm in Sources */,
+				41840D4B51A35C17BA5748D9 /* xkey_helper.c in Sources */,
+				F5F9A75D34A365F3F81DF06E /* xkey_provider.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D3D6A761F45008B86AE3690E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 17015AAF08D1D0F0B14EB472 /* OpenVPNCore */;
+			targetProxy = B97FC8AA0B53899B7C7570D3 /* PBXContainerItemProxy */;
+		};
+		EB1B48BB2DE1816E66A156B3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6C37EAB229F831B7A40ACD14 /* OpenVPNTunnel */;
+			targetProxy = 8D00658A631DCDE08F9FC132 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		038DFC4A68A74D607448B922 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					ASIO_STANDALONE,
+					USE_ASIO,
+					USE_OPENSSL,
+					HAVE_XXHASH,
+					FMT_HEADER_ONLY,
+					ENABLE_EXTERNAL_PKI,
+					OPENVPN_CORE_API_VISIBILITY_HIDDEN,
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../third_party/openvpn3",
+					"$(SRCROOT)/../third_party/openvpn3/client",
+					"$(SRCROOT)/build/openssl/$(PLATFORM_NAME)/include",
+					"$(SRCROOT)/third_party/xxhash",
+					/usr/local/opt/asio/include,
+					/usr/local/opt/fmt/include,
+					/opt/homebrew/opt/asio/include,
+					/opt/homebrew/opt/fmt/include,
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = OpenVPNCore;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1D2C9FC6DD117710F0CA9E16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OpenVPNiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 5;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openvpn.ios;
+				PRODUCT_NAME = OpenVPN;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		262EE86D74700122B69B6FB1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					ASIO_STANDALONE,
+					USE_ASIO,
+					USE_OPENSSL,
+					HAVE_XXHASH,
+					FMT_HEADER_ONLY,
+					ENABLE_EXTERNAL_PKI,
+					OPENVPN_CORE_API_VISIBILITY_HIDDEN,
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../third_party/openvpn3",
+					"$(SRCROOT)/../third_party/openvpn3/client",
+					"$(SRCROOT)/build/openssl/$(PLATFORM_NAME)/include",
+					"$(SRCROOT)/third_party/xxhash",
+					/usr/local/opt/asio/include,
+					/usr/local/opt/fmt/include,
+					/opt/homebrew/opt/asio/include,
+					/opt/homebrew/opt/fmt/include,
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = OpenVPNCore;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A948DA3B562952E935991E2F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OpenVPNiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 5;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openvpn.ios;
+				PRODUCT_NAME = OpenVPN;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ADA1BBE5BC9CE9169C0A429A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B68AE2479B802A2312FA4686 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/OpenVPNTunnel.entitlements;
+				CURRENT_PROJECT_VERSION = 5;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Core",
+					"$(SRCROOT)/build/openssl/$(PLATFORM_NAME)/include",
+				);
+				INFOPLIST_FILE = Tunnel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/build/openssl/$(PLATFORM_NAME)/lib",
+				);
+				MARKETING_VERSION = 1.1.2;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lssl",
+					"-lcrypto",
+					"-lz",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openvpn.ios.tunnel;
+				PRODUCT_NAME = OpenVPNTunnel;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Tunnel/OpenVPNTunnel-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B9F7789F2732570BAB486BEE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/OpenVPNTunnel.entitlements;
+				CURRENT_PROJECT_VERSION = 5;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Core",
+					"$(SRCROOT)/build/openssl/$(PLATFORM_NAME)/include",
+				);
+				INFOPLIST_FILE = Tunnel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/build/openssl/$(PLATFORM_NAME)/lib",
+				);
+				MARKETING_VERSION = 1.1.2;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-lssl",
+					"-lcrypto",
+					"-lz",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openvpn.ios.tunnel;
+				PRODUCT_NAME = OpenVPNTunnel;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Tunnel/OpenVPNTunnel-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C14C14CD7ECC3601FF46ACD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2F0F2264424C94DE3D35BD51 /* Build configuration list for PBXNativeTarget "OpenVPNiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D2C9FC6DD117710F0CA9E16 /* Debug */,
+				A948DA3B562952E935991E2F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		58063F95037595DCC69757C8 /* Build configuration list for PBXNativeTarget "OpenVPNCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				262EE86D74700122B69B6FB1 /* Debug */,
+				038DFC4A68A74D607448B922 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5C60D886FC38C6256F9EBB28 /* Build configuration list for PBXProject "OpenVPNiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADA1BBE5BC9CE9169C0A429A /* Debug */,
+				C14C14CD7ECC3601FF46ACD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9473962BC76EE6818799A383 /* Build configuration list for PBXNativeTarget "OpenVPNTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9F7789F2732570BAB486BEE /* Debug */,
+				B68AE2479B802A2312FA4686 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B46A75BA4203602351B4D70D /* Project object */;
+}

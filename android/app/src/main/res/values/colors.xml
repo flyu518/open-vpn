@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="text_primary">#17212B</color>
-    <color name="text_secondary">#5B6876</color>
-    <color name="status_background">#EEF4FA</color>
-    <color name="brand">#1565C0</color>
+    <color name="window_background">#F4F6F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#202B38</color>
+    <color name="muted">#647285</color>
+    <color name="line">#DCE2E9</color>
+    <color name="accent">#3568A8</color>
+    <color name="accent_pressed">#28548B</color>
+    <color name="green">#25815F</color>
+    <color name="red">#B83F49</color>
+    <color name="warning">#996515</color>
+    <color name="logo_background">#EAF0F8</color>
+    <color name="icon_idle_background">#EDF2F8</color>
+    <color name="icon_connected_background">#EDF6F1</color>
+    <color name="icon_failed_background">#FFF3F2</color>
+    <color name="error_background">#FFF3F2</color>
+    <color name="notice_background">#EEF3FA</color>
+    <color name="danger_border">#E4BEC2</color>
+    <color name="button_pressed">#E8EDF3</color>
+    <color name="button_disabled">#F0F2F5</color>
+    <color name="muted_disabled">#8B96A4</color>
+    <color name="placeholder">#84909E</color>
+    <color name="launcher_background">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="scrim">#330F1D2D</color>
+
+    <color name="text_primary">@color/ink</color>
+    <color name="text_secondary">@color/muted</color>
+    <color name="status_background">@color/notice_background</color>
+    <color name="brand">@color/accent</color>
 </resources>

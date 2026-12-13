@@ -100,6 +100,16 @@ bool downloadUrl(const QUrl& url) {
             url.host() == "objects.githubusercontent.com");
 }
 
+bool githubNotFound(const QByteArray& payload) {
+    QJsonParseError parseError{};
+    const auto document = QJsonDocument::fromJson(payload, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !document.isObject()) {
+        return false;
+    }
+    return document.object().value(QStringLiteral("message")).toString().trimmed()
+               .compare(QStringLiteral("Not Found"), Qt::CaseInsensitive) == 0;
+}
+
 QJsonObject defaultRuntimeState(QJsonObject value) {
     if (!value.contains(QStringLiteral("state"))) {
         value.insert(QStringLiteral("state"), QStringLiteral("disconnected"));
@@ -778,14 +788,19 @@ void AppController::checkForUpdates() {
     updateInstallerSha256_.clear();
     updateInstallerSize_ = 0;
     setUpdateState(QStringLiteral("checking"));
-    setUpdateMessage(QStringLiteral("正在检查 GitHub Releases…"));
+    setUpdateMessage(QStringLiteral("正在检查更新…"));
 
-    QNetworkRequest request(
-        QUrl(QStringLiteral("https://api.github.com/repos/flyu518/open-vpn/releases/latest")));
+    QNetworkRequest request(QUrl(QStringLiteral(
+        "https://api.github.com/repos/flyu518/open-vpn/releases/latest?ts=%1")
+        .arg(QDateTime::currentMSecsSinceEpoch())));
     request.setHeader(QNetworkRequest::UserAgentHeader,
                       QStringLiteral("OpenVPN/") +
                           QCoreApplication::applicationVersion());
     request.setRawHeader("Accept", "application/vnd.github+json");
+    request.setRawHeader("Cache-Control", "no-cache");
+    request.setRawHeader("Pragma", "no-cache");
+    request.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
+                         QNetworkRequest::AlwaysNetwork);
     request.setTransferTimeout(30000);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     QNetworkReply* reply = updateNetwork_.get(request);
@@ -816,22 +831,30 @@ void AppController::applyReleaseResponse(const QByteArray& payload, int statusCo
         updateInstallerName_.clear();
         updateInstallerSha256_.clear();
         updateInstallerSize_ = 0;
-        if (networkError != QNetworkReply::NoError && statusCode != 404) {
-            setUpdateState(QStringLiteral("error"));
-            setUpdateMessage(QStringLiteral("检查更新失败：") +
-                             (networkError == QNetworkReply::ContentNotFoundError
-                                  ? QStringLiteral("暂无发布版本")
-                                  : QStringLiteral("网络请求失败")));
+        if (statusCode == 404) {
+            if (githubNotFound(payload)) {
+                setUpdateState(QStringLiteral("none"));
+                setUpdateMessage(QStringLiteral("GitHub 上暂时没有正式版本"));
+            } else {
+                setUpdateState(QStringLiteral("error"));
+                setUpdateMessage(QStringLiteral("无法检查更新：当前网络无法访问 GitHub"));
+            }
             return;
         }
-        if (statusCode == 404) {
-            setUpdateState(QStringLiteral("none"));
-            setUpdateMessage(QStringLiteral("暂无可访问的发行版（可能尚未发布或无访问权限）"));
+        if (statusCode == 403 || statusCode == 429) {
+            setUpdateState(QStringLiteral("error"));
+            setUpdateMessage(QStringLiteral("无法检查更新：GitHub 请求受限，请稍后再试"));
+            return;
+        }
+        if (networkError != QNetworkReply::NoError) {
+            setUpdateState(QStringLiteral("error"));
+            setUpdateMessage(QStringLiteral("无法检查更新：当前网络无法访问 GitHub"));
             return;
         }
         if (statusCode < 200 || statusCode >= 300) {
             setUpdateState(QStringLiteral("error"));
-            setUpdateMessage(QStringLiteral("检查更新失败（HTTP %1）").arg(statusCode));
+            setUpdateMessage(QStringLiteral("无法检查更新：GitHub 服务暂时不可用（HTTP %1）")
+                                 .arg(statusCode));
             return;
         }
 
@@ -846,12 +869,12 @@ void AppController::applyReleaseResponse(const QByteArray& payload, int statusCo
         if (payload.size() > 1024 * 1024 || parseError.error != QJsonParseError::NoError || !document.isObject() ||
             !remoteMatch.hasMatch() || !currentMatch.hasMatch()) {
             setUpdateState(QStringLiteral("error"));
-            setUpdateMessage(QStringLiteral("发布版本号格式无法识别"));
+            setUpdateMessage(QStringLiteral("无法检查更新：GitHub 返回了无效数据"));
             return;
         }
         if (release.value("draft").toBool() || release.value("prerelease").toBool()) {
             setUpdateState(QStringLiteral("none"));
-            setUpdateMessage(QStringLiteral("暂无可访问的正式发行版"));
+            setUpdateMessage(QStringLiteral("GitHub 上暂时没有正式版本"));
             return;
         }
         for (int i = 1; i <= 3; ++i) {
@@ -922,17 +945,26 @@ void AppController::applyReleaseResponse(const QByteArray& payload, int statusCo
                 updateInstallerSize_ = qint64(size);
             }
         }
-        if (std::lexicographical_compare(currentVersion.cbegin(), currentVersion.cend(),
-                                         remoteVersion.cbegin(), remoteVersion.cend())) {
+        const bool hasUpdate = std::lexicographical_compare(
+            currentVersion.cbegin(), currentVersion.cend(),
+            remoteVersion.cbegin(), remoteVersion.cend());
+        const bool currentIsNewer = std::lexicographical_compare(
+            remoteVersion.cbegin(), remoteVersion.cend(),
+            currentVersion.cbegin(), currentVersion.cend());
+        if (hasUpdate) {
             setUpdateState(QStringLiteral("available"));
             const QString suffix = updateInstallerAvailable()
                                        ? QStringLiteral("，可下载：") + updateInstallerName_
-                                       : QStringLiteral("，暂无适配且带完整性校验的安装包，请查看发布页");
-            setUpdateMessage(QStringLiteral("发现新版本：") + tag + suffix);
+                                       : QStringLiteral("，请前往发布页下载");
+            setUpdateMessage(QStringLiteral("发现新版本 ") + tag + suffix);
+        } else if (currentIsNewer) {
+            setUpdateState(QStringLiteral("upToDate"));
+            setUpdateMessage(QStringLiteral("当前版本 ") + appVersion() +
+                             QStringLiteral(" 比 GitHub 最新正式版 ") + tag +
+                             QStringLiteral(" 更新"));
         } else {
             setUpdateState(QStringLiteral("upToDate"));
-            setUpdateMessage(QStringLiteral("当前已是最新版本（") + appVersion() +
-                             QStringLiteral("）"));
+            setUpdateMessage(QStringLiteral("已是最新版本：") + appVersion());
         }
 }
 

@@ -102,6 +102,7 @@ private slots:
     void externalSessionsDisappearWithoutPersisting();
     void priorityOrderPersistsAndFailedSaveReturnsFalse();
     void update404IsNotSuccess();
+    void updateNetworkFailureIsNotUpToDate();
     void rejectsUntrustedUpdateAssets();
     void verifiesInstallerBeforeWriting();
     void startupFileIsAtomicAndEscaped();
@@ -495,11 +496,33 @@ void AppControllerTest::priorityOrderPersistsAndFailedSaveReturnsFalse() {
 void AppControllerTest::update404IsNotSuccess() {
     QTemporaryDir directory;
     AppController controller(false, directory.filePath("profiles.json"));
-    controller.applyReleaseResponse("{}", 404, QNetworkReply::ContentNotFoundError);
+    controller.applyReleaseResponse(
+        "{\"message\":\"Not Found\"}", 404, QNetworkReply::ContentNotFoundError);
     QCOMPARE(controller.updateState(), QString("none"));
-    QVERIFY(controller.updateMessage().contains("可访问"));
+    QVERIFY(controller.updateMessage().contains("正式版本"));
     QVERIFY(!controller.updateAvailable());
     QVERIFY(!controller.updateInstallerAvailable());
+
+    controller.applyReleaseResponse(
+        "<html>blocked</html>", 404, QNetworkReply::ContentNotFoundError);
+    QCOMPARE(controller.updateState(), QString("error"));
+    QVERIFY(controller.updateMessage().contains("无法访问 GitHub"));
+
+    controller.applyReleaseResponse(
+        "{\"message\":\"API rate limit exceeded\"}", 403,
+        QNetworkReply::ContentAccessDenied);
+    QCOMPARE(controller.updateState(), QString("error"));
+    QVERIFY(controller.updateMessage().contains("请求受限"));
+}
+
+void AppControllerTest::updateNetworkFailureIsNotUpToDate() {
+    QTemporaryDir directory;
+    AppController controller(false, directory.filePath("profiles.json"));
+    controller.applyReleaseResponse(
+        {}, 0, QNetworkReply::HostNotFoundError);
+    QCOMPARE(controller.updateState(), QString("error"));
+    QVERIFY(controller.updateMessage().contains("无法访问 GitHub"));
+    QVERIFY(!controller.updateAvailable());
 }
 
 void AppControllerTest::rejectsUntrustedUpdateAssets() {

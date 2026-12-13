@@ -35,13 +35,18 @@ Windows 版本使用 Qt 桌面界面、OpenVPN3 Windows Service 和 Wintun/TAP �
 ### Android
 
 Android 侧载版位于 `android/`，使用原生 `VpnService` + JNI 复用 OpenVPN3 核心，
-当前支持导入单个 `.ovpn`/`.conf`、用户名密码登录、连接/断开和单条活动系统 VPN。
+支持导入多个 `.ovpn`/`.conf`、按配置加密保存账号密码、配置卡片独立连接/断开/重试，
+同一时间保持一条活动系统 VPN。点击卡片可查看详情、流量走势和连接记录，并支持
+编辑名称、导出配置、删除凭据与删除配置；右上角“关于”可手动检查 GitHub Releases 更新。
+应用图标与 macOS 使用同一图形。
 构建和侧载方式见 [Android 构建说明](android/README.md)。
 
 ### iOS
 
-iOS 暂未实现。后续在 macOS/Xcode 环境中使用 `NEPacketTunnelProvider` 接入，并保持
-单条活动系统 VPN 的能力边界。
+iOS 客户端源码位于 [`ios/`](ios/README.md)，使用 SwiftUI、`NEPacketTunnelProvider` 和 OpenVPN3
+核心。当前支持多配置管理、用户名自动读取、按配置保存 Keychain 凭据、单条活动 VPN、详情页
+流量走势、重命名、导出和删除，以及与桌面端一致的关于页和 GitHub Releases 更新检查；
+应用图标与 macOS 使用同一图形，暂未提供签名安装包。
 
 ## 路由处理
 
@@ -108,8 +113,8 @@ ctest --test-dir /tmp/openvpn-core-build --output-on-failure
 
 - macOS 当前最低支持 macOS 26；正式签名和公证尚未配置；
 - Windows 已有本机安装版双连接验收记录；更新下载安装、卸载、更多系统环境和业务目标可达性仍需单独验收，不能由现有记录推定通过；
-- Android 已有侧载 MVP，尚未覆盖多配置管理、自动重连、证书导入和全量真机矩阵；
-- iOS 尚未实现；
+- Android 已有侧载版多配置管理、凭据复用和单连接互斥；自动重连、证书文件导入和全量真机矩阵尚未覆盖；
+- iOS 已有无签名可编译的侧载开发版，尚未完成真机签名与连接验收；
 - 域名后缀分流依赖 VPN 提供 DNS 服务器；任意模糊匹配和正则规则尚未支持；
 - 路由策略修改需要断开并重新连接后生效。
 
