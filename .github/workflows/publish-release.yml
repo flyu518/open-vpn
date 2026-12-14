@@ -149,7 +149,7 @@ jobs:
             "$asset_dir/SHA256SUMS" \
             "$asset_dir/SOURCE-COMMIT.txt" \
             --clobber
-          release_id="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$tag" --jq '.id')"
+          release_id="$(gh release view "$tag" --json databaseId --jq '.databaseId')"
           python -c 'import json,sys; print(json.dumps({"body":open(sys.argv[1],encoding="utf-8").read(),"draft":False,"prerelease":False}))' "$notes_file" \
             | gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/$release_id" --input -
           echo "已发布 $tag，源码候选 $tag_sha。" >> "$GITHUB_STEP_SUMMARY"

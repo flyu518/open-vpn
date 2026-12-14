@@ -42,7 +42,7 @@ class ReleaseWorkflowContractTests(unittest.TestCase):
             "isDraft",
             '"draft":False',
             '"prerelease":False',
-            "releases/tags/$tag",
+            'gh release view "$tag" --json databaseId',
             "--input -",
         ):
             with self.subTest(required=required):
