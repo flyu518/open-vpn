@@ -1,6 +1,6 @@
 # OpenVPN
 
-OpenVPN 是一个面向企业网络的多平台 VPN 管理客户端，用于导入、保存和管理多个 OpenVPN 配置。桌面端重点解决多条企业 VPN 同时连接、分别查看状态以及避免路由互相覆盖的问题；Android 端提供单活动 VPN 的侧载版本。
+OpenVPN 是一个面向企业网络的多平台 VPN 管理客户端，用于导入、保存和管理多个 OpenVPN 配置。桌面端重点解决多条企业 VPN 同时连接、分别查看状态以及避免路由互相覆盖的问题；Android 端提供单活动 VPN 的版本。
 
 项目参考官方 OpenVPN Connect 的连接管理体验，并针对多配置同时管理进行了独立实现；本项目不是 OpenVPN 官方客户端，也不隶属于 OpenVPN Inc.。
 
@@ -35,12 +35,12 @@ Windows 版本使用 Qt 桌面界面、OpenVPN3 Windows Service 和 Wintun/TAP �
 
 ### Android
 
-Android 侧载版位于 `android/`，使用原生 `VpnService` + JNI 复用 OpenVPN3 核心，
+Android 版位于 `android/`，使用原生 `VpnService` + JNI 复用 OpenVPN3 核心，
 支持导入多个 `.ovpn`/`.conf`、按配置加密保存账号密码、配置卡片独立连接/断开/重试，
 同一时间保持一条活动系统 VPN。点击卡片可查看详情、流量走势和连接记录，并支持
 编辑名称、导出配置、删除凭据与删除配置；右上角“关于”可手动检查 GitHub Releases 更新。
 应用图标与 macOS 使用同一图形。
-构建和侧载方式见 [Android 构建说明](android/README.md)。
+构建和安装方式见 [Android 构建说明](android/README.md)。
 
 ### iOS
 
@@ -79,7 +79,7 @@ Android 安装 `OpenVPN-<版本>-android.apk` 并完成系统 VPN 授权后，�
 - `core/`：C++ 会话模型、OpenVPN3 引擎、daemon、路由策略和安全处理；
 - `platform/macos/`：macOS utun、路由、DNS、Keychain 和高权限 helper；
 - `platform/windows/`：Windows Service、Wintun/TAP 和本地安全存储适配；
-- `android/`：Android 侧载界面、`VpnService`、Android Keystore 凭据存储和 JNI 核心适配；
+- `android/`：Android 界面、`VpnService`、Android Keystore 凭据存储和 JNI 核心适配；
 - `packaging/`：macOS、Windows 构建和安装脚本；
 - `docs/`：协议、平台说明和验收记录。
 
@@ -99,7 +99,7 @@ ctest --test-dir /tmp/openvpn-core-build --output-on-failure
 
 更完整的打包说明见[macOS 打包文档](packaging/macos/README.md)，Windows 说明见[Windows 打包文档](packaging/windows/README.md)。
 
-Android 构建和侧载步骤见[Android 构建说明](android/README.md)。
+Android 构建和安装步骤见[Android 构建说明](android/README.md)。
 
 ## 版本与发布
 
@@ -123,8 +123,8 @@ Android 配置保存在应用私有目录，勾选保存的凭据使用 Android 
 
 - macOS 当前最低支持 macOS 26；正式签名和公证尚未配置；
 - Windows 已有本机安装版双连接验收记录；更新下载安装、卸载、更多系统环境和业务目标可达性仍需单独验收，不能由现有记录推定通过；
-- Android 已有侧载版多配置管理、凭据复用和单连接互斥；自动重连、证书文件导入和全量真机矩阵尚未覆盖；
-- iOS 已有无签名可编译的侧载开发版，尚未完成真机签名与连接验收；
+- Android 已支持多配置管理、凭据复用和单连接互斥；自动重连、证书文件导入和全量真机矩阵尚未覆盖；
+- iOS 已有无签名可编译的开发版，尚未完成真机签名与连接验收；
 - 域名后缀分流依赖 VPN 提供 DNS 服务器；任意模糊匹配和正则规则尚未支持；
 - 路由策略修改需要断开并重新连接后生效。
 

@@ -2,7 +2,7 @@
 
 macOS、Windows 和 Android 使用同一套更新顺序、产品版本、验收标准和 Release。平台差异只限于构建工具、安装包格式、系统授权和底层网络适配，不分别维护多套产品版本。
 
-适用范围：Windows x64、macOS Apple Silicon 和 Intel，以及 Android 侧载 APK。Android 只允许一条活动系统 VPN，不能宣称具有桌面端的多连接能力；iOS 尚未纳入正式发布范围。
+适用范围：Windows x64、macOS Apple Silicon 和 Intel，以及 Android APK。Android 只允许一条活动系统 VPN，不能宣称具有桌面端的多连接能力；iOS 尚未纳入正式发布范围。
 
 ## 统一操作顺序
 
@@ -78,7 +78,7 @@ python3 packaging/release/submit_release_asset.py \
   --sha256 "<Android 验收记录中的 SHA-256>"
 ```
 
-Android 使用 `android` 平台标识，上传侧载 APK；APK 必须来自同一候选提交，并记录版本号和构建号。
+Android 使用 `android` 平台标识，上传 Android APK；APK 必须来自同一候选提交，并记录版本号和构建号。
 
 ### 已验收安装包先归档到草稿
 

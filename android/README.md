@@ -1,4 +1,4 @@
-# Android 侧载客户端
+# Android 客户端
 
 当前产品版本 `1.0.1`、构建号 `9` 使用原生 `VpnService` + JNI 复用仓库内的 OpenVPN3 核心。支持导入
 多个 `.ovpn` / `.conf` 配置，每个配置卡片独立连接、断开或重试；同一时间只
@@ -35,7 +35,7 @@ cd android
 
 APK 输出到 `android/app/build/outputs/apk/debug/app-debug.apk`。
 
-## 侧载
+## 安装 APK
 
 ```powershell
 adb install -r android\app\build\outputs\apk\debug\app-debug.apk
@@ -64,4 +64,4 @@ macOS 相同的主图形。
 - 证书和私钥必须内联在 `.ovpn` / `.conf` 中（`<ca>`、`<cert>`、`<key>`）；
   引用外部 `cert` / `key` 文件路径的配置暂不支持；
 - 暂不支持自动重连和按域名分流；
-- 仅提供侧载 APK，不上架应用商店；iOS 版本位于 `ios/`，与本客户端独立构建。
+- 提供 Android APK 直接下载安装，不上架应用商店；iOS 版本位于 `ios/`，与本客户端独立构建。
